@@ -1,181 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Places</title>
-
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>巡り</title>
+  <meta name="theme-color" content="#dde6dc">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="巡り">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <main id="app"></main>
+  <div id="message" role="status"></div>
 
-    <div class="container">
+  <template id="yahoo-credit">
+    <!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
+    <span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Web Services by Yahoo! JAPAN</a></span>
+    <!-- End Yahoo! JAPAN Web Services Attribution Snippet -->
+  </template>
 
-        <!-- HEADER -->
-
-        <header class="site-header">
-
-            <div>
-                <h1>Places</h1>
-            </div>
-
-            <div>
-                <p>Recommended spots ✨</p>
-            </div>
-
-        </header>
-
-
-        <!-- CATEGORY FILTERS -->
-
-        <section class="category-section">
-
-            <div
-                class="category-buttons"
-                id="categoryButtons"
-            >
-
-                <button
-                    type="button"
-                    class="category-button active"
-                    data-category="all"
-                >
-                    All
-                </button>
-
-                <button
-                    type="button"
-                    class="category-button"
-                    data-category="sightseeing"
-                >
-                    Sightseeing
-                </button>
-
-                <button
-                    type="button"
-                    class="category-button"
-                    data-category="restaurants"
-                >
-                    Restaurants
-                </button>
-
-                <button
-                    type="button"
-                    class="category-button"
-                    data-category="nightlife"
-                >
-                    Nightlife
-                </button>
-
-                <button
-                    type="button"
-                    class="category-button"
-                    data-category="shopping"
-                >
-                    Shopping
-                </button>
-
-                <button
-                    type="button"
-                    class="category-button"
-                    data-category="experiences"
-                >
-                    Experiences
-                </button>
-
-                <button
-                    type="button"
-                    class="category-button"
-                    data-category="hobbies"
-                >
-                    Hobbies
-                </button>
-
-                <button
-                    type="button"
-                    class="category-button"
-                    data-category="meetups"
-                >
-                    Meetups
-                </button>
-
-            </div>
-
-        </section>
-
-
-        <!-- RESULT COUNT -->
-
-        <div id="resultCount">
-            Loading recommendations...
-        </div>
-
-
-        <!-- PLACE CARDS -->
-
-        <main>
-
-            <section
-                id="placesContainer"
-                class="places-grid"
-            >
-
-                <div class="empty-state">
-
-                    <h3>
-                        Finding places...
-                    </h3>
-
-                    <p>
-                        Loading recommendations.
-                    </p>
-
-                </div>
-
-            </section>
-
-        </main>
-
-
-        <!-- FOOTER -->
-
-        <footer class="site-footer">
-
-            <p>
-                Address and Description information is gathered
-                automatically from open APIs and can be inaccurate.
-            </p>
-
-            <!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->
-
-            <span style="margin:15px 15px 15px 15px">
-                <a
-                    href="https://developer.yahoo.co.jp/sitemap/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Web Services by Yahoo! JAPAN
-                </a>
-            </span>
-
-            <!-- End Yahoo! JAPAN Web Services Attribution Snippet -->
-
-        </footer>
-
-    </div>
-
-
-    <script src="config.js"></script>
-    <script src="app.js"></script>
-
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

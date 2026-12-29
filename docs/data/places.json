@@ -1,0 +1,663 @@
+[
+  {
+    "id": "asakusa-culture-tourist-information-center",
+    "name": "Asakusa Tourist Center",
+    "nameJa": "浅草文化観光センター",
+    "area": "Asakusa, Tokyo",
+    "areaJa": "東京都台東区",
+    "categories": [
+      "sightseeing"
+    ],
+    "city": "13106",
+    "search": "浅草文化観光センター",
+    "stamp": {
+      "word": "浅草",
+      "drawing": "temple",
+      "ink": "red",
+      "tilt": 5
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "the-bvlgari-bar",
+    "name": "Bulgari Ginza Bar",
+    "nameJa": "ブルガリギンザ・バー",
+    "area": "Ginza, Tokyo",
+    "areaJa": "東京都中央区",
+    "categories": [
+      "restaurants",
+      "nightlife"
+    ],
+    "city": "13102",
+    "search": "ブルガリギンザ・バー",
+    "stamp": {
+      "word": "銀座",
+      "drawing": "cocktail",
+      "ink": "purple",
+      "tilt": -5
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "carrot-tower",
+    "name": "Carrot Tower",
+    "nameJa": "キャロットタワー",
+    "area": "Sangenjaya, Tokyo",
+    "areaJa": "東京都世田谷区",
+    "categories": [
+      "sightseeing"
+    ],
+    "city": "13112",
+    "search": "キャロットタワー",
+    "stamp": {
+      "word": "三軒茶屋",
+      "drawing": "building",
+      "ink": "red",
+      "tilt": -6
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "cosmo-international-party-tokyo",
+    "name": "Cosmo International Party",
+    "nameJa": "Cosmo International Party",
+    "area": "Tokyo",
+    "areaJa": "東京都",
+    "categories": [
+      "nightlife"
+    ],
+    "url": "https://www.meetup.com/cosmo-international-party-tokyo/",
+    "stamp": {
+      "word": "東京",
+      "drawing": "globe",
+      "ink": "purple",
+      "tilt": 6
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "daikoku-parking-area",
+    "name": "Daikoku Parking Area",
+    "nameJa": "大黒パーキングエリア",
+    "area": "Tsurumi, Yokohama",
+    "areaJa": "神奈川県横浜市鶴見区",
+    "categories": [
+      "experiences"
+    ],
+    "city": "14101",
+    "address": "神奈川県横浜市鶴見区大黒ふ頭",
+    "stamp": {
+      "word": "大黒",
+      "drawing": "car",
+      "ink": "ink",
+      "tilt": -5
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "enoshima",
+    "name": "Enoshima",
+    "nameJa": "江の島",
+    "area": "Fujisawa, Kanagawa",
+    "areaJa": "神奈川県藤沢市",
+    "categories": [
+      "sightseeing"
+    ],
+    "city": "14205",
+    "address": "神奈川県藤沢市江の島",
+    "stamp": {
+      "word": "江の島",
+      "drawing": "island",
+      "ink": "indigo",
+      "tilt": -8
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "frijoles-shibuya-dogenzaka",
+    "name": "Frijoles Dogenzaka",
+    "nameJa": "フリホーレス 渋谷道玄坂通店",
+    "area": "Shibuya, Tokyo",
+    "areaJa": "東京都渋谷区",
+    "categories": [
+      "restaurants"
+    ],
+    "city": "13113",
+    "search": "フリホーレス 渋谷道玄坂通店",
+    "stamp": {
+      "word": "道玄坂",
+      "drawing": "taco",
+      "ink": "green",
+      "tilt": 5
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "ginza-corridor",
+    "name": "Ginza Corridor Street",
+    "nameJa": "銀座コリドー街",
+    "area": "Ginza, Tokyo",
+    "areaJa": "東京都中央区",
+    "categories": [
+      "nightlife"
+    ],
+    "city": "13102",
+    "address": "東京都中央区銀座",
+    "stamp": {
+      "word": "銀座",
+      "drawing": "arches",
+      "ink": "purple",
+      "tilt": 5
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "gotemba-premium-outlet",
+    "name": "Gotemba Outlets",
+    "nameJa": "御殿場プレミアム・アウトレット",
+    "area": "Gotemba, Shizuoka",
+    "areaJa": "静岡県御殿場市",
+    "categories": [
+      "shopping"
+    ],
+    "city": "22215",
+    "search": "御殿場プレミアム・アウトレット",
+    "stamp": {
+      "word": "御殿場",
+      "drawing": "mountain",
+      "ink": "indigo",
+      "tilt": 4
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "minami-machida-grandberry-park",
+    "name": "Grandberry Park",
+    "nameJa": "南町田グランベリーパーク",
+    "area": "Minami-Machida, Tokyo",
+    "areaJa": "東京都町田市",
+    "categories": [
+      "shopping"
+    ],
+    "city": "13209",
+    "search": "南町田グランベリーパーク",
+    "stamp": {
+      "word": "南町田",
+      "drawing": "berry",
+      "ink": "green",
+      "tilt": -4
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "hotel-indigo-shibuya",
+    "name": "Hotel Indigo",
+    "nameJa": "ホテルインディゴ 渋谷",
+    "area": "Shibuya, Tokyo",
+    "areaJa": "東京都渋谷区",
+    "categories": [
+      "restaurants",
+      "nightlife"
+    ],
+    "city": "13113",
+    "search": "ホテルインディゴ",
+    "stamp": {
+      "word": "渋谷",
+      "drawing": "bed",
+      "ink": "purple",
+      "tilt": -6
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "public-international-badminton-in-kawasaki",
+    "name": "International Badminton",
+    "nameJa": "国際バドミントン",
+    "area": "Kawasaki, Kanagawa",
+    "areaJa": "神奈川県川崎市",
+    "categories": [
+      "hobbies"
+    ],
+    "url": "https://www.meetup.com/public-inernational-badminton-in-kawasaki/",
+    "stamp": {
+      "word": "川崎",
+      "drawing": "shuttlecock",
+      "ink": "green",
+      "tilt": 6
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "ramen-express-hakata-ramen-ippudo-tokyo-solamachi",
+    "name": "Ippudo Solamachi",
+    "nameJa": "博多一風堂東京ソラマチ店",
+    "area": "Oshiage, Tokyo",
+    "areaJa": "東京都墨田区",
+    "categories": [
+      "restaurants"
+    ],
+    "city": "13107",
+    "search": "博多一風堂東京ソラマチ店",
+    "stamp": {
+      "word": "押上",
+      "drawing": "noodles",
+      "ink": "red",
+      "tilt": -4
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "jojoen-shibuya",
+    "name": "Jojoen Shibuya",
+    "nameJa": "叙々苑渋谷店",
+    "area": "Shibuya, Tokyo",
+    "areaJa": "東京都渋谷区",
+    "categories": [
+      "restaurants"
+    ],
+    "city": "13113",
+    "search": "叙々苑渋谷店",
+    "stamp": {
+      "word": "渋谷",
+      "drawing": "grill",
+      "ink": "red",
+      "tilt": 6
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "kamakura",
+    "name": "Kamakura",
+    "nameJa": "鎌倉",
+    "area": "Kanagawa",
+    "areaJa": "神奈川県鎌倉市",
+    "categories": [
+      "sightseeing"
+    ],
+    "city": "14204",
+    "address": "神奈川県鎌倉市",
+    "stamp": {
+      "word": "鎌倉",
+      "drawing": "shrine-gate",
+      "ink": "green",
+      "tilt": 4
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "kanazawa-station",
+    "name": "Kanazawa Station",
+    "nameJa": "金沢駅",
+    "area": "Kanazawa, Ishikawa",
+    "areaJa": "石川県金沢市",
+    "categories": [
+      "sightseeing"
+    ],
+    "city": "17201",
+    "search": "金沢駅",
+    "stamp": {
+      "word": "金沢",
+      "drawing": "drum-gate",
+      "ink": "indigo",
+      "tilt": -3
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "lake-yamanakako",
+    "name": "Lake Yamanaka",
+    "nameJa": "山中湖",
+    "area": "Yamanakako, Yamanashi",
+    "areaJa": "山梨県山中湖村",
+    "categories": [
+      "experiences"
+    ],
+    "city": "19425",
+    "address": "山梨県南都留郡山中湖村",
+    "stamp": {
+      "word": "山中湖",
+      "drawing": "lake",
+      "ink": "indigo",
+      "tilt": 3
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "lumine-shinjuku",
+    "name": "Lumine Shinjuku",
+    "nameJa": "ルミネ新宿",
+    "area": "Shinjuku, Tokyo",
+    "areaJa": "東京都新宿区",
+    "categories": [
+      "shopping"
+    ],
+    "city": "13104",
+    "search": "ルミネ新宿",
+    "stamp": {
+      "word": "新宿",
+      "drawing": "bag",
+      "ink": "red",
+      "tilt": 5
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "lumine-yurakucho",
+    "name": "Lumine Yurakucho",
+    "nameJa": "ルミネ有楽町",
+    "area": "Yurakucho, Tokyo",
+    "areaJa": "東京都千代田区",
+    "categories": [
+      "shopping"
+    ],
+    "city": "13101",
+    "search": "ルミネ有楽町",
+    "stamp": {
+      "word": "有楽町",
+      "drawing": "hanger",
+      "ink": "red",
+      "tilt": -7
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "language-cafe-bar-mickey-house",
+    "name": "Mickey House",
+    "nameJa": "ミッキーハウス",
+    "area": "Takadanobaba, Tokyo",
+    "areaJa": "東京都新宿区",
+    "categories": [
+      "experiences"
+    ],
+    "url": "https://www.meetup.com/language-cafe-bar-mickey-house/",
+    "city": "13104",
+    "search": "ミッキーハウス高田馬場",
+    "stamp": {
+      "word": "高田馬場",
+      "drawing": "chat",
+      "ink": "green",
+      "tilt": -7
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "northport-mall",
+    "name": "Northport Mall",
+    "nameJa": "ノースポート・モール",
+    "area": "Tsuzuki, Yokohama",
+    "areaJa": "神奈川県横浜市都筑区",
+    "categories": [
+      "shopping"
+    ],
+    "city": "14118",
+    "search": "ノースポート・モール",
+    "stamp": {
+      "word": "都筑",
+      "drawing": "anchor",
+      "ink": "indigo",
+      "tilt": -5
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "rigoletto-marunouchi",
+    "name": "Rigoletto Marunouchi",
+    "nameJa": "リゴレット 丸の内",
+    "area": "Marunouchi, Tokyo",
+    "areaJa": "東京都千代田区",
+    "categories": [
+      "restaurants"
+    ],
+    "city": "13101",
+    "search": "リゴレットワイン&バー",
+    "stamp": {
+      "word": "丸の内",
+      "drawing": "bottle",
+      "ink": "indigo",
+      "tilt": -3
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "rigoletto-shibuya",
+    "name": "Rigoletto Shibuya",
+    "nameJa": "リゴレット 渋谷",
+    "area": "Shibuya, Tokyo",
+    "areaJa": "東京都渋谷区",
+    "categories": [
+      "restaurants"
+    ],
+    "city": "13113",
+    "search": "THERIGOLETTO",
+    "stamp": {
+      "word": "渋谷",
+      "drawing": "wine",
+      "ink": "indigo",
+      "tilt": 7
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "rooftop-bar-piro-ginza",
+    "name": "Rooftop Bar Piro",
+    "nameJa": "ルーフトップバー ピロ",
+    "area": "Ginza, Tokyo",
+    "areaJa": "東京都中央区",
+    "categories": [
+      "restaurants",
+      "nightlife"
+    ],
+    "city": "13102",
+    "search": "GINZA HOTEL by GRANBELL",
+    "stamp": {
+      "word": "銀座",
+      "drawing": "rooftops",
+      "ink": "purple",
+      "tilt": 4
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "sarabeth-tokyo",
+    "name": "Sarabeth’s",
+    "nameJa": "サラベス東京店",
+    "area": "Marunouchi, Tokyo",
+    "areaJa": "東京都千代田区",
+    "categories": [
+      "restaurants"
+    ],
+    "city": "13101",
+    "search": "サラベス東京店",
+    "stamp": {
+      "word": "丸の内",
+      "drawing": "egg",
+      "ink": "green",
+      "tilt": 3
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "shiawase-no-pancake-omotesando",
+    "name": "Shiawase no Pancake",
+    "nameJa": "幸せのパンケーキ表参道店",
+    "area": "Omotesando, Tokyo",
+    "areaJa": "東京都渋谷区",
+    "categories": [
+      "restaurants"
+    ],
+    "city": "13113",
+    "search": "幸せのパンケーキ表参道店",
+    "stamp": {
+      "word": "表参道",
+      "drawing": "pancakes",
+      "ink": "red",
+      "tilt": -6
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "showa-kinen-park-cycling",
+    "name": "Showa Kinen Cycling",
+    "nameJa": "昭和記念公園サイクリング",
+    "area": "Tachikawa, Tokyo",
+    "areaJa": "東京都立川市",
+    "categories": [
+      "hobbies"
+    ],
+    "city": "13202",
+    "search": "国営昭和記念公園",
+    "stamp": {
+      "word": "立川",
+      "drawing": "bicycle",
+      "ink": "green",
+      "tilt": -4
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "showa-kinen-park",
+    "name": "Showa Kinen Park",
+    "nameJa": "国営昭和記念公園",
+    "area": "Tachikawa, Tokyo",
+    "areaJa": "東京都立川市",
+    "categories": [
+      "sightseeing"
+    ],
+    "city": "13202",
+    "search": "国営昭和記念公園",
+    "stamp": {
+      "word": "立川",
+      "drawing": "tree",
+      "ink": "green",
+      "tilt": 7
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "tamagawa-cycling-road",
+    "name": "Tama Cycling Path",
+    "nameJa": "多摩川サイクリングロード",
+    "area": "Futako-Tamagawa, Tokyo",
+    "areaJa": "東京都世田谷区",
+    "categories": [
+      "hobbies"
+    ],
+    "city": "13112",
+    "address": "東京都世田谷区 二子玉川駅の近く",
+    "stamp": {
+      "word": "二子玉川",
+      "drawing": "bridge",
+      "ink": "indigo",
+      "tilt": 5
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "tokyo-international-parties",
+    "name": "Tokyo International Parties",
+    "nameJa": "Tokyo International Parties",
+    "area": "Tokyo",
+    "areaJa": "東京都",
+    "categories": [
+      "nightlife"
+    ],
+    "url": "https://www.meetup.com/tokyointernationalparties/",
+    "stamp": {
+      "word": "東京",
+      "drawing": "people",
+      "ink": "purple",
+      "tilt": -4
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "skytree",
+    "name": "Tokyo Skytree",
+    "nameJa": "東京スカイツリー",
+    "area": "Oshiage, Tokyo",
+    "areaJa": "東京都墨田区",
+    "categories": [
+      "sightseeing"
+    ],
+    "city": "13107",
+    "search": "東京スカイツリー",
+    "stamp": {
+      "word": "押上",
+      "drawing": "tall-tower",
+      "ink": "indigo",
+      "tilt": 3
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "tokyo-tower",
+    "name": "Tokyo Tower",
+    "nameJa": "東京タワー",
+    "area": "Shibakoen, Tokyo",
+    "areaJa": "東京都港区",
+    "categories": [
+      "sightseeing"
+    ],
+    "city": "13103",
+    "search": "東京タワー",
+    "stamp": {
+      "word": "芝公園",
+      "drawing": "tower",
+      "ink": "red",
+      "tilt": -5
+    },
+    "note": "",
+    "noteJa": ""
+  },
+  {
+    "id": "yoyogi-park",
+    "name": "Yoyogi Park",
+    "nameJa": "代々木公園",
+    "area": "Shibuya, Tokyo",
+    "areaJa": "東京都渋谷区",
+    "categories": [
+      "sightseeing"
+    ],
+    "city": "13113",
+    "search": "代々木公園",
+    "stamp": {
+      "word": "代々木",
+      "drawing": "trees",
+      "ink": "green",
+      "tilt": 6
+    },
+    "note": "",
+    "noteJa": ""
+  }
+]

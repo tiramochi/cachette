@@ -1,0 +1,68 @@
+# Publishes 巡り: adds new places, checks everything, locks the add page and puts the site online.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: https://tiramochi.github.io/places/
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Add new places
+        run: node tools/add-new-places.mjs
+
+      - name: Check everything
+        run: node --test tests/*.test.mjs
+
+      - name: Save the new list
+        run: |
+          git add -A docs/data/places.json new-places
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add new places to the list"
+            git push
+          fi
+
+      - name: Lock the add page
+        env:
+          ADD_PAGE_PASSWORD: ${{ secrets.ADD_PAGE_PASSWORD }}
+        run: node tools/lock.mjs
+
+      # Until Settings > Pages > Source is "GitHub Actions", GitHub publishes the docs folder by itself.
+      - name: Look at the Pages setting
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          echo "type=$type" >> "$GITHUB_OUTPUT"
+          if [ "$type" != "workflow" ]; then
+            echo "::warning::The add page isn't online yet: set Settings > Pages > Source to GitHub Actions."
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.pages.outputs.type == 'workflow'
+        with:
+          path: docs
+
+      - uses: actions/deploy-pages@v5
+        if: steps.pages.outputs.type == 'workflow'

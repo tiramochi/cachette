@@ -1,123 +1,30 @@
-# 穴場
-世の中の穴場
+# 巡り
 
-## Features
+A stamp book of places in Japan. Open a place, go there, stamp it.
 
-* 🗂️ **Category filtering**
+**The app:** https://tiramochi.github.io/places/
+**Add a place:** https://tiramochi.github.io/places/add/ (needs the password)
 
-  * Filter places by categories such as:
+| You want to | Do this |
+|---|---|
+| add a place | open the add page, fill in three steps, tap **Save on GitHub**, then **Commit changes** |
+| change or remove a place | ask Claude, or edit [`docs/data/places.json`](docs/data/places.json) |
+| change the password | change the repo secret `ADD_PAGE_PASSWORD`, then run **Publish** again under Actions |
+| check all addresses | open the add page and tap **Check every place with Yahoo** |
 
-    * Sightseeing
-    * Shopping
-    * Restaurants
-    * Nightlife
-    * Experiences
-    * Hobbies
-    * Meetups
+## Where things are
 
-* 📍 **Automatic location information**
+| Folder | What's in it |
+|---|---|
+| `docs` | the site: places, stamp drawings, languages, fonts and code |
+| `add-page` | the add page, before GitHub locks it |
+| `new-places` | new places wait here until GitHub adds them to the list |
+| `tools`, `tests` | what GitHub runs on every push |
+| `scratch` | old notes and the first Yahoo test |
 
-  * Addresses and latitude/longitude coordinates are retrieved automatically.
-  * Places only need a name, ID, and categories in `places.json`.
-  * No need to manually enter coordinates or addresses.
+Stamps are kept on each person's own phone. **Save a copy** downloads them.
 
-* 🗺️ **Interactive map**
+## Thanks to
 
-  * Displays recommended places using map markers.
-  * Automatically adjusts the map to the relevant locations.
-  * Users can select a place to focus on its map location.
-
-* 📝 **Automatic descriptions**
-
-  * Place descriptions are retrieved from Wikipedia.
-  * A fallback placeholder is displayed when no description is available.
-
-* 🖼️ **Automatic preview images**
-
-  * Searches Wikimedia Commons for relevant images.
-  * Images are automatically displayed on place cards.
-  * If no suitable image is found, the image area remains blank.
-
-* 🔗 **External links**
-
-  * Normal websites are displayed as **“Visit Website”**.
-  * Meetup links are automatically detected and displayed as **“View Meetup”**.
-  * Meetup detection is based on the URL, so places do not need a separate Meetup category.
-
-* 📋 **Copy address**
-
-  * Users can copy a place's automatically retrieved address with one click.
-
-* ⚡ **Background loading**
-
-  * API information is loaded after the initial page renders.
-  * Previously retrieved information is cached during the session to avoid unnecessary API requests.
-
-## APIs
-
-### OpenStreetMap Nominatim
-
-Used to automatically find:
-
-* Address
-* Latitude
-* Longitude
-* Country
-
-The maintainer only provides the place name in `places.json`.
-
-### Wikipedia
-
-Used to retrieve:
-
-* Place descriptions
-* Basic information about locations
-
-### Wikimedia Commons
-
-Used to retrieve:
-
-* Preview images for place cards
-
-The application searches Wikimedia Commons automatically using the place name, so image URLs do not need to be stored in `places.json`.
-
-### ipapi.co
-
-Used to detect the visitor's country based on their IP address when no country is explicitly selected.
-
-## Data Structure
-
-Places are intentionally kept simple in `places.json`:
-
-```json
-{
-    "id": "tokyo-tower",
-    "name": "Tokyo Tower",
-    "categories": ["sightseeing"]
-}
-```
-
-For places with an external website or Meetup page:
-
-```json
-{
-    "id": "tokyo-international-parties",
-    "name": "Tokyo International Parties",
-    "categories": ["nightlife"],
-    "url": "https://www.meetup.com/tokyointernationalparties/"
-}
-```
-
-The application automatically obtains the remaining information from the APIs.
-
-## Technologies
-
-* HTML
-* CSS
-* JavaScript
-* Leaflet
-* OpenStreetMap
-* Nominatim
-* Wikipedia API
-* Wikimedia Commons API
-* ipapi.co
+Addresses: Web Services by Yahoo! JAPAN. Help with adding: Wikidata. City list: Geolonia 住所データ
+(CC BY 4.0), shortened. Fonts: Kaisei Decol and Zen Maru Gothic (SIL Open Font License).
