@@ -14,6 +14,7 @@ One line per prompt: what was asked → what Claude did. The story behind them i
 - Tiny stamps are nice, but "not been yet" isn't clear → drew four versions where colour only comes after a visit.
 - Pencil sketch, push it → built the tiny stamps with a key, pushed.
 - Save all design systems and a summary of the prompts for when the chat is deleted → the `design` folder.
+- The two new rules should go into the house rules → added to the template, tiramochi/houserules-template.
 
 ## 2026-12-29
 
