@@ -4,6 +4,7 @@
 - **Idea:** The repo and the web address should have the app's name too.
 - **Asked for:** rename the places repo to cachette.
 - **Changed:** the app and the publishing now find their own address, so the owner can rename the repo without breaking them.
+  The owner renamed it the same day, and the notes now give the new address.
 
 ## 2026-12-30 · Tiny stamps instead of circles
 - **Idea:** The plain circles on the first page didn't say what they were, and weren't cute.

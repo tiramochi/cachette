@@ -16,6 +16,7 @@ One line per prompt: what was asked → what Claude did. The story behind them i
 - Save all design systems and a summary of the prompts for when the chat is deleted → the `design` folder.
 - The two new rules should go into the house rules → added to the template, tiramochi/houserules-template.
 - Rename the places repo to cachette → only the owner can rename it on GitHub; made the app ready for it first.
+- I renamed it; fix the old name and address in the notes → done, and checked that the new address opens.
 
 ## 2026-12-29
 

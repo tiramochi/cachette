@@ -1,4 +1,4 @@
-# Working on Cachette (the places repo)
+# Working on Cachette
 
 The owner's most important rules, as a start for every new project. They're copied into the
 project's `CLAUDE.md` and grow from there: each project's own `CLAUDE.md` is what counts.
@@ -72,6 +72,7 @@ project's `CLAUDE.md` and grow from there: each project's own `CLAUDE.md` is wha
 - **The password lives only in the repo secret** `ADD_PAGE_PASSWORD`. Never ask for it.
 - **The design is written down** in `design/README.md`. Read it before changing how something looks, and
   update it, `design/ideas.md` and `design/decisions.md` when a new design is picked.
-- The name is **Cachette**, French for hiding spot. The repo and web address stay `places`, so old links
-  keep working. Saved stamps still use the old name `meguri` inside: changing it would lose them.
+- The name is **Cachette**, French for hiding spot. The repo and web address are `cachette` too; they were
+  `places` until 2026-12-30, and old links to the app no longer work. Saved stamps still
+  use the old name `meguri` inside: changing it would lose them.
 - **The app follows the phone's language** until someone picks one in the app.

@@ -2,8 +2,8 @@
 
 A stamp book of hiding spots in Japan. Open a place, go there, stamp it.
 
-**The app:** https://tiramochi.github.io/places/
-**Add, change or remove places:** https://tiramochi.github.io/places/add/ (needs the password)
+**The app:** https://tiramochi.github.io/cachette/
+**Add, change or remove places:** https://tiramochi.github.io/cachette/add/ (needs the password)
 
 | You want to | Do this |
 |---|---|
