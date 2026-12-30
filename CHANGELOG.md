@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-30 · Ready for the name cachette
+- **Idea:** The repo and the web address should have the app's name too.
+- **Asked for:** rename the places repo to cachette.
+- **Changed:** the app and the publishing now find their own address, so the owner can rename the repo without breaking them.
+
 ## 2026-12-30 · Tiny stamps instead of circles
 - **Idea:** The plain circles on the first page didn't say what they were, and weren't cute.
 - **Asked for:** tiny stamps, where a place you haven't visited is clearly different: the pencil sketch.

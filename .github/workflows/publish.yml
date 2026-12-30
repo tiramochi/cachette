@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: https://tiramochi.github.io/places/
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -65,4 +65,5 @@ jobs:
           path: docs
 
       - uses: actions/deploy-pages@v5
+        id: deploy
         if: steps.pages.outputs.type == 'workflow'

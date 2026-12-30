@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { lock } from "../tools/lock.mjs";
 import { unlock } from "../docs/js/unlock.js";
 import { makeId, suggestStamp, sameName, nameFromMeetup } from "../docs/js/suggest.js";
+import { repoAt } from "../docs/js/config.js";
 import { phoneLanguage } from "../docs/js/text.js";
 import { cityIn } from "../docs/js/wikidata.js";
 
@@ -19,6 +20,11 @@ test("the app starts in the phone's language", () => {
   assert.equal(phoneLanguage(["en-GB", "ja-JP"]), "en");
   assert.equal(phoneLanguage(["fr-FR", "ja-JP"]), "ja");
   assert.equal(phoneLanguage(["fr-FR"]), "en");
+});
+
+test("saving goes to the repo the app runs from, also after a rename", () => {
+  assert.equal(repoAt("/places/add/"), "tiramochi/places");
+  assert.equal(repoAt("/cachette/add/"), "tiramochi/cachette");
 });
 
 test("guesses save typing", () => {

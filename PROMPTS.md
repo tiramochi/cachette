@@ -15,6 +15,7 @@ One line per prompt: what was asked → what Claude did. The story behind them i
 - Pencil sketch, push it → built the tiny stamps with a key, pushed.
 - Save all design systems and a summary of the prompts for when the chat is deleted → the `design` folder.
 - The two new rules should go into the house rules → added to the template, tiramochi/houserules-template.
+- Rename the places repo to cachette → only the owner can rename it on GitHub; made the app ready for it first.
 
 ## 2026-12-29
 
