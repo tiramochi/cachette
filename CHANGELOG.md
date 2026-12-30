@@ -6,6 +6,7 @@
 - **Changed:**
   - Each circle is now a tiny stamp with the place's own drawing: a grey sketch at first, full colour once you've been.
   - A small key on the first page explains both, and each page says how many sketches are left.
+  - A `design` folder keeps the design system, all mockups with pictures, and the decisions, so nothing depends on a chat.
 
 ## 2026-12-30 · Cachette
 - **Idea:** Every place is a hiding spot, so the app is now called Cachette. The top of the first page only said the app's name, which helps nobody.

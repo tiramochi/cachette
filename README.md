@@ -20,6 +20,7 @@ A stamp book of hiding spots in Japan. Open a place, go there, stamp it.
 | `docs` | the site: places, stamp drawings, languages, fonts and code |
 | `add-page` | the add page, before GitHub locks it |
 | `new-places` | what you save on the add page waits here until GitHub puts it in the list |
+| [`design`](design/README.md) | the design system, all ideas with pictures, and what was decided |
 | `tools`, `tests` | what GitHub runs on every push |
 | `scratch` | old notes and the first Yahoo test |
 

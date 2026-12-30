@@ -70,6 +70,8 @@ project's `CLAUDE.md` and grow from there: each project's own `CLAUDE.md` is wha
   "Check every place with Yahoo" on the add page.
 - **Keep Yahoo's credit line** as it is wherever a Yahoo address is shown.
 - **The password lives only in the repo secret** `ADD_PAGE_PASSWORD`. Never ask for it.
+- **The design is written down** in `design/README.md`. Read it before changing how something looks, and
+  update it, `design/ideas.md` and `design/decisions.md` when a new design is picked.
 - The name is **Cachette**, French for hiding spot. The repo and web address stay `places`, so old links
   keep working. Saved stamps still use the old name `meguri` inside: changing it would lose them.
 - **The app follows the phone's language** until someone picks one in the app.

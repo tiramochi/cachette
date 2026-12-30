@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keyhole splash</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: relative; width: 393px; height: 852px; overflow: hidden; background: #DDE6DC">
+<div style="position: absolute; inset: 0"><dc-import name="Meguri" start="contents" lang="en" hint-size="393px,852px"></dc-import></div>
+
+<svg aria-hidden="true" width="393" height="852" viewBox="0 0 393 852" style="position: absolute; inset: 0; opacity: {{sceneGone}}; transition: opacity 0.25s; pointer-events: none"><rect x="120" y="230" width="152" height="200" fill="#DDE6DC"></rect><path d="M120 330q38-34 76-14t76-12v130H120z" fill="#1E6B4A"></path><g fill="none" stroke="#B3261E" stroke-linecap="round" stroke-width="6"><path d="M168 272q28 7 56 0M175 285h42M180 278v42M212 278v42"></path></g><g fill="#DDE6DC"><ellipse cx="195" cy="343" rx="9" ry="4"></ellipse><ellipse cx="199" cy="359" rx="11" ry="5"></ellipse><ellipse cx="193" cy="378" rx="14" ry="6"></ellipse><ellipse cx="199" cy="401" rx="18" ry="8"></ellipse></g></svg>
+<div style="position: absolute; inset: 0; transform-origin: 196px 296px; transform: {{zoom}}; opacity: {{fade}}; transition: {{how}}; pointer-events: none">
+<svg role="img" aria-label="Cachette logo: a map pin with a keyhole" width="393" height="852" viewBox="0 0 393 852" style="display: block"><path fill-rule="evenodd" fill="#1F3A6E" d="M0 0H393V852H0ZM177 332A46 46 0 1 1 215 332L234 420H158Z"></path><path fill-rule="evenodd" fill="#F7FAF6" d="M196 566C146 494 66 420 66 306A130 130 0 1 1 326 306C326 420 246 494 196 566ZM177 332A46 46 0 1 1 215 332L234 420H158Z"></path></svg>
+<h1 style="position: absolute; left: 0; right: 0; top: 640px; margin: 0; text-align: center; font-family: 'Kaisei Decol', serif; font-weight: 700; font-size: 60px; line-height: 72px; color: #F7FAF6">Cachette</h1>
+</div>
+<button type="button" onClick="{{play}}" aria-label="Open Cachette" style="position: absolute; inset: 0; border: 0; padding: 0; background: transparent; cursor: pointer; pointer-events: {{catch}}"></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false, x: 196, y: 372 }; }
+componentWillUnmount() { clearTimeout(this.timer); }
+renderVals() {
+const open = this.state.open;
+const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const move = (what, time, wait) => calm ? 'opacity 0.2s' : what.split(',').map((w) => w + ' ' + time + 's cubic-bezier(.6,0,.2,1) ' + (open ? wait || 0 : 0) + 's').join(', ');
+const play = () => { if (open) return; this.setState({ open: true }); clearTimeout(this.timer); this.timer = setTimeout(() => this.setState({ open: false, x: 196, y: 372 }), 3200); };
+return { play, catch: open ? 'none' : 'auto', gone: open ? 0 : 1, sceneGone: open ? 0 : 1, zoom: open && !calm ? 'scale(16)' : 'none', fade: open && calm ? 0 : 1, how: move('transform', 0.9, 0.1) };
+}
+}
+</script>
+</body>
+</html>

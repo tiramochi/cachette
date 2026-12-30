@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stamp book</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#1F3A6E}a:hover{color:#B3261E}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 820px; height: 852px; display: flex; background: #DDE6DC; color: #22303A; font-family: 'Zen Maru Gothic', sans-serif; font-weight: 500; overflow: hidden">
+
+<div style="width: 393px; height: 852px; flex: none; box-sizing: border-box; display: flex; flex-direction: column; background: #DDE6DC">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 10px 0 20px">
+<h1 style="margin: 0; font-family: 'Kaisei Decol', serif; font-weight: 700; font-size: 30px; line-height: 44px">穴場 Places</h1>
+<button type="button" style="height: 44px; padding: 0 12px; border: 0; background: transparent; color: #22303A; font-size: 15px; font-weight: 700">日本語</button>
+</div>
+<div style="padding: 10px 20px 0">
+<h2 style="margin: 0; font-family: 'Kaisei Decol', serif; font-weight: 700; font-size: 24px; line-height: 32px; color: #1F3A6E">Sightseeing</h2>
+<p style="margin: 2px 0 0; font-size: 15px; line-height: 22px">{{countText}} Tap a circle to stamp it.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 6px; padding: 18px 12px 0">
+<sc-for list="{{stamps}}" as="s" hint-placeholder-count="9">
+<button type="button" onClick="{{s.tap}}" aria-pressed="{{s.on}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #22303A">
+<svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true" style="display: block; transform: {{s.turn}}">
+<sc-if value="{{s.on}}" hint-placeholder-val="{{ true }}">
+<g fill="none" stroke="{{s.ink}}" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="56" cy="56" r="52" stroke-width="4"></circle><circle cx="56" cy="56" r="45" stroke-width="1.5"></circle>
+<path d="{{s.art}}" stroke-width="3"></path>
+</g>
+<text x="56" y="90" text-anchor="middle" font-family="'Kaisei Decol', serif" font-weight="700" font-size="14" fill="{{s.ink}}">{{s.ja}}</text>
+</sc-if>
+<sc-if value="{{s.off}}" hint-placeholder-val="{{ false }}">
+<circle cx="56" cy="56" r="52" fill="#EBF1EA" stroke="#5C6E73" stroke-width="1.5" stroke-dasharray="4 5"></circle>
+<path d="{{s.art}}" fill="none" stroke="#9FB0AE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+</sc-if>
+</svg>
+<span style="height: 36px; font-size: 14px; line-height: 18px; font-weight: 700; text-align: center">{{s.name}}</span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top: auto; height: 92px; box-sizing: border-box; padding: 0 20px 16px; display: flex; align-items: center; justify-content: space-between; border-top: 1.5px solid #22303A">
+<button type="button" style="height: 48px; padding: 0 8px 0 0; border: 0; background: transparent; color: #22303A; font-size: 16px; font-weight: 700">All pages</button>
+<span style="font-size: 15px">Page 1 of 7</span>
+<button type="button" style="height: 48px; padding: 0 20px; border: 0; border-radius: 24px; background: #1F3A6E; color: #FFFFFF; font-size: 16px; font-weight: 700">Restaurants</button>
+</div>
+</div>
+
+<div style="width: 427px; box-sizing: border-box; padding: 36px 36px 0 40px; background: #F7FAF6; display: flex; flex-direction: column; gap: 28px">
+<div>
+<h2 style="margin: 0 0 6px; font-family: 'Kaisei Decol', serif; font-weight: 700; font-size: 32px; line-height: 40px">Stamp book</h2>
+<p style="margin: 0; font-size: 16px; line-height: 25px">Like the rubber stamps at Japanese stations. Every place has its own stamp, and you ink it once you have been.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<div><div style="height: 54px; border-radius: 27px; background: #DDE6DC"></div><p style="margin: 6px 0 0; font-size: 14px">Album page</p></div>
+<div><div style="height: 54px; border-radius: 27px; background: #22303A"></div><p style="margin: 6px 0 0; font-size: 14px">Print</p></div>
+<div><div style="height: 54px; border-radius: 27px; background: #1F3A6E"></div><p style="margin: 6px 0 0; font-size: 14px">Indigo ink</p></div>
+<div><div style="height: 54px; border-radius: 27px; background: #B3261E"></div><p style="margin: 6px 0 0; font-size: 14px">Seal red</p></div>
+<div><div style="height: 54px; border-radius: 27px; background: #1E6B4A"></div><p style="margin: 6px 0 0; font-size: 14px">Park green</p></div>
+<div><div style="height: 54px; border-radius: 27px; background: #6A3C86"></div><p style="margin: 6px 0 0; font-size: 14px">Night purple</p></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-family: 'Kaisei Decol', serif; font-weight: 700; font-size: 34px; line-height: 44px">江の島 Enoshima</p>
+<p style="margin: 0; font-size: 14px">Kaisei Decol for titles and stamps</p>
+<p style="margin: 10px 0 0; font-size: 20px; line-height: 28px">神奈川県藤沢市 Fujisawa</p>
+<p style="margin: 0; font-size: 14px">Zen Maru Gothic for everything else</p>
+</div>
+<div style="display: flex; gap: 20px; align-items: center; border-top: 1.5px solid #22303A; padding-top: 24px">
+<svg width="132" height="132" viewBox="0 0 112 112" aria-hidden="true" style="flex: none; transform: rotate(-8deg)"><g fill="none" stroke="#1F3A6E" stroke-linecap="round" stroke-linejoin="round"><circle cx="56" cy="56" r="52" stroke-width="4"></circle><circle cx="56" cy="56" r="45" stroke-width="1.5"></circle><path d="M24 66c6-5 10-5 16 0s10 5 16 0 10-5 16 0 10 5 16 0M34 54c4-14 12-20 24-20 10 0 18 8 20 20M62 34V22M57 26h10" stroke-width="3"></path></g><text x="56" y="90" text-anchor="middle" font-family="'Kaisei Decol', serif" font-weight="700" font-size="14" fill="#1F3A6E">江の島</text></svg>
+<div style="min-width: 0">
+<h3 style="margin: 0; font-family: 'Kaisei Decol', serif; font-weight: 700; font-size: 24px; line-height: 30px">Enoshima</h3>
+<p style="margin: 4px 0 14px; font-size: 15px; line-height: 22px">[Your note: why you send people here]</p>
+<button type="button" style="height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: #1F3A6E; color: #FFFFFF; font-size: 16px; font-weight: 700">Open map</button>
+</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":820,"height":852}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { been: { asakusa: true, enoshima: true, skytree: true, tower: true, yoyogi: true } };
+}
+renderVals() {
+const B = '#1F3A6E', R = '#B3261E', G = '#1E6B4A';
+const list = [
+['asakusa', 'Asakusa Tourist Center', '浅草', R, 'rotate(5deg)', 'M34 72h44M38 72V60h36v12M36 60l4-10h34l4 10M40 50V40h32v10M36 40l20-14 20 14'],
+['carrot', 'Carrot Tower', '三軒茶屋', R, 'rotate(-6deg)', 'M44 72V32h24v40M36 72h40M50 40h12M50 48h12M50 56h12M50 64h12M56 32V22'],
+['enoshima', 'Enoshima', '江の島', B, 'rotate(-8deg)', 'M24 66c6-5 10-5 16 0s10 5 16 0 10-5 16 0 10 5 16 0M34 54c4-14 12-20 24-20 10 0 18 8 20 20M62 34V22M57 26h10'],
+['kamakura', 'Kamakura', '鎌倉', G, 'rotate(4deg)', 'M30 34h52M34 42h44M40 34v38M72 34v38M28 30c18 5 38 5 56 0'],
+['kanazawa', 'Kanazawa Station', '金沢', B, 'rotate(-3deg)', 'M30 36c16-10 36-10 52 0M34 42h44M40 42c4 10-4 20 0 30M72 42c-4 10 4 20 0 30M46 42c4 10-4 20 0 30M66 42c-4 10 4 20 0 30'],
+['showa', 'Showa Kinen Park', '立川', G, 'rotate(7deg)', 'M56 72V48M42 48c-10-2-8-16 2-16 2-10 22-10 24 0 10 0 12 14 2 16zM34 72h44'],
+['skytree', 'Tokyo Skytree', '押上', B, 'rotate(3deg)', 'M44 74l8-34h8l8 34M50 40h12M49 46h14M52 36h8M56 36V18M47 62h18'],
+['tower', 'Tokyo Tower', '芝公園', R, 'rotate(-5deg)', 'M36 74c12-10 16-28 20-52 4 24 8 42 20 52M46 56h20M50 44h12M44 62c6 0 6 4 12 4s6-4 12-4'],
+['yoyogi', 'Yoyogi Park', '代々木', G, 'rotate(6deg)', 'M40 72V54M40 54l-12 0 12-26 12 26zM70 72V58M70 58H60l10-22 10 22zM28 72h56']
+];
+const been = this.state.been;
+const n = list.filter((x) => been[x[0]]).length;
+return {
+countText: n + ' of ' + list.length + ' stamped.',
+stamps: list.map(([id, name, ja, ink, turn, art]) => ({
+id, name, ja, ink, art, on: !!been[id], off: !been[id], turn: been[id] ? turn : 'none',
+tap: () => this.setState({ been: { ...been, [id]: !been[id] } })
+}))
+};
+}
+}
+</script>
+</body>
+</html>

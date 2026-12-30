@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trip booklet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Kurenaido&display=swap">
+<style>
+body{margin:0}
+a{color:#1E3A8A}a:hover{color:#10204F}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 820px; height: 852px; display: flex; background: #F7C9D4; color: #1E3A8A; font-family: 'Zen Kurenaido', sans-serif; overflow: hidden">
+
+<div style="width: 393px; height: 852px; flex: none; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 8px 0 20px">
+<h1 style="margin: 0; font-family: 'Yusei Magic', sans-serif; font-weight: 400; font-size: 30px; line-height: 44px">穴場のしおり</h1>
+<button type="button" style="height: 44px; padding: 0 12px; border: 0; background: transparent; color: #1E3A8A; font-family: 'Yusei Magic', sans-serif; font-size: 15px">日本語</button>
+</div>
+
+<div style="margin: 12px 16px 0; border: 3px solid #1E3A8A; border-radius: 14px 10px 16px 9px; overflow: hidden">
+<svg width="355" height="116" viewBox="0 0 355 116" aria-hidden="true" style="display: block">
+<g fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 104c60-6 120 4 180-2s120 4 175-2"></path>
+<path d="M24 102V58h34v44M32 68h6m8 0h6M32 80h6m8 0h6M58 102V36h28v66M66 48h12M66 60h12M66 72h12M66 84h12"></path>
+<path d="M118 102V78M118 80c-16 0-18-20-4-22 0-16 24-16 24 0 14 2 12 22-4 22zM150 102V84M150 86c-12 0-13-14-3-16 0-12 18-12 18 0 10 2 9 16-3 16z"></path>
+<path d="M196 94h112c6 0 8-4 8-10V62c0-8-4-12-12-12H200c-8 0-12 4-12 12v22c0 6 2 10 8 10zM200 60h22v16h-22zM230 60h22v16h-22zM260 60h22v16h-22zM290 60h16v32h-16zM206 94a7 7 0 1 0 14 0M284 94a7 7 0 1 0 14 0"></path>
+<path d="M330 26a11 11 0 1 0 .1 0M330 8v6M348 18l-5 4M312 18l5 4"></path>
+</g></svg>
+<div style="padding: 10px 16px 12px; border-top: 3px solid #1E3A8A; background: #1E3A8A; color: #FFFFFF"><h2 style="margin: 0; font-family: 'Yusei Magic', sans-serif; font-weight: 400; font-size: 24px; line-height: 30px">A day in Shibuya</h2></div>
+<sc-for list="{{day}}" as="d" hint-placeholder-count="5">
+<a href="#" style="display: flex; align-items: center; height: 58px; border-bottom: 1.5px dashed #1E3A8A; color: #1E3A8A; text-decoration: none">
+<span style="flex: none; width: 104px; padding-left: 16px; box-sizing: border-box; font-size: 16px">{{d.when}}</span>
+<span style="display: flex; flex-direction: column"><span style="font-family: 'Yusei Magic', sans-serif; font-size: 18px; line-height: 24px">{{d.name}}</span><span style="font-size: 14px; line-height: 18px">{{d.what}}</span></span>
+</a>
+</sc-for>
+<div style="display: flex; align-items: center; height: 64px; padding: 0 16px"><button type="button" style="height: 44px; padding: 0 20px; border: 0; border-radius: 10px 8px 11px 7px; background: #1E3A8A; color: #FFFFFF; font-family: 'Yusei Magic', sans-serif; font-size: 16px">Open this day on a map</button></div>
+</div>
+
+<h2 style="margin: 16px 20px 0; font-family: 'Yusei Magic', sans-serif; font-weight: 400; font-size: 20px; line-height: 28px">More days out</h2>
+<div style="padding: 0 20px">
+<a href="#" style="display: flex; justify-content: space-between; align-items: center; height: 46px; border-bottom: 1.5px dashed #1E3A8A; font-size: 17px; text-decoration: none"><span>Enoshima and Kamakura</span><span style="font-size: 15px">2 places</span></a>
+<a href="#" style="display: flex; justify-content: space-between; align-items: center; height: 46px; border-bottom: 1.5px dashed #1E3A8A; font-size: 17px; text-decoration: none"><span>Asakusa and Skytree</span><span style="font-size: 15px">3 places</span></a>
+<a href="#" style="display: flex; justify-content: space-between; align-items: center; height: 46px; font-size: 17px; text-decoration: none"><span>Around Mt Fuji</span><span style="font-size: 15px">2 places</span></a>
+</div>
+</div>
+
+<div style="width: 427px; box-sizing: border-box; padding: 36px 36px 0 40px; background: #CDE8DC; display: flex; flex-direction: column; gap: 28px">
+<div>
+<h2 style="margin: 0 0 6px; font-family: 'Yusei Magic', sans-serif; font-weight: 400; font-size: 32px; line-height: 40px">Trip booklet</h2>
+<p style="margin: 0; font-size: 17px; line-height: 26px">A school trip shiori, copied in one blue ink on coloured paper. Places are grouped into days out, not only categories.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<div><div style="height: 54px; box-sizing: border-box; border: 2.5px solid #1E3A8A; border-radius: 12px 9px 13px 8px; background: #1E3A8A"></div><p style="margin: 6px 0 0; font-size: 15px">Copy blue</p></div>
+<div><div style="height: 54px; box-sizing: border-box; border: 2.5px solid #1E3A8A; border-radius: 12px 9px 13px 8px; background: #F7C9D4"></div><p style="margin: 6px 0 0; font-size: 15px">Day out pink</p></div>
+<div><div style="height: 54px; box-sizing: border-box; border: 2.5px solid #1E3A8A; border-radius: 12px 9px 13px 8px; background: #CDE8DC"></div><p style="margin: 6px 0 0; font-size: 15px">Place mint</p></div>
+<div><div style="height: 54px; box-sizing: border-box; border: 2.5px solid #1E3A8A; border-radius: 12px 9px 13px 8px; background: #FBE79A"></div><p style="margin: 6px 0 0; font-size: 15px">List yellow</p></div>
+<div><div style="height: 54px; box-sizing: border-box; border: 2.5px solid #1E3A8A; border-radius: 12px 9px 13px 8px; background: #CFE0F7"></div><p style="margin: 6px 0 0; font-size: 15px">Search blue</p></div>
+<div><div style="height: 54px; box-sizing: border-box; border: 2.5px solid #1E3A8A; border-radius: 12px 9px 13px 8px; background: #FFFFFF"></div><p style="margin: 6px 0 0; font-size: 15px">White</p></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-family: 'Yusei Magic', sans-serif; font-size: 34px; line-height: 44px">江の島 Enoshima</p>
+<p style="margin: 0; font-size: 15px">Yusei Magic for titles, marker pen</p>
+<p style="margin: 10px 0 0; font-size: 21px; line-height: 28px">神奈川県藤沢市 Fujisawa</p>
+<p style="margin: 0; font-size: 15px">Zen Kurenaido for everything else</p>
+</div>
+<div style="border: 3px solid #1E3A8A; border-radius: 14px 10px 16px 9px; padding: 16px 18px 18px">
+<h3 style="margin: 0; font-family: 'Yusei Magic', sans-serif; font-weight: 400; font-size: 24px; line-height: 30px">Yoyogi Park</h3>
+<p style="margin: 6px 0 14px; font-size: 17px; line-height: 24px">[Your note: what to bring, what to do]</p>
+<div style="display: flex; gap: 10px"><button type="button" style="height: 44px; padding: 0 18px; border: 0; border-radius: 10px 8px 11px 7px; background: #1E3A8A; color: #FFFFFF; font-family: 'Yusei Magic', sans-serif; font-size: 16px">Open map</button><button type="button" style="height: 44px; padding: 0 14px; border: 2.5px solid #1E3A8A; border-radius: 10px 8px 11px 7px; background: transparent; color: #1E3A8A; font-family: 'Yusei Magic', sans-serif; font-size: 16px">Copy address</button></div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":820,"height":852}}'>
+class Component extends DCLogic {
+renderVals() {
+return { day: [
+{ when: 'Morning', name: 'Yoyogi Park', what: 'Harajuku' },
+{ when: 'Lunch', name: 'Shiawase no Pancake', what: 'Omotesando' },
+{ when: 'Afternoon', name: 'Frijoles', what: 'Dogenzaka' },
+{ when: 'Dinner', name: 'Rigoletto', what: 'Shibuya' },
+{ when: 'Night', name: 'Hotel Indigo', what: 'Shibuya' }
+] };
+}
+}
+</script>
+</body>
+</html>

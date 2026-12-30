@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cat behind the wall splash</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: relative; width: 393px; height: 852px; overflow: hidden; background: #DDE6DC">
+<div style="position: absolute; inset: 0"><dc-import name="Meguri" start="contents" lang="en" hint-size="393px,852px"></dc-import></div>
+
+<div style="position: absolute; inset: 0; background: #6A3C86; opacity: {{sky}}; transition: opacity 0.35s ease {{late}}; pointer-events: none"></div>
+<svg role="img" aria-label="Cachette logo: a cat peeking over a wall" width="393" height="852" viewBox="0 0 393 852" style="position: absolute; inset: 0; transform: {{duck}}; transition: {{how}}; pointer-events: none"><path d="M92 470V330q0-26 14-52l12-66q3-12 13-3l42 38q23-5 46 0l42-38q10-9 13 3l12 66q14 26 14 52v140z" fill="#22303A"></path><path d="M128 230l7 34 22-13zM264 230l-7 34-22-13z" fill="#B3261E"></path><ellipse cx="152" cy="322" rx="23" ry="27" fill="#F7FAF6"></ellipse><ellipse cx="240" cy="322" rx="23" ry="27" fill="#F7FAF6"></ellipse><ellipse cx="158" cy="326" rx="9" ry="21" fill="#22303A"></ellipse><ellipse cx="246" cy="326" rx="9" ry="21" fill="#22303A"></ellipse></svg>
+<div style="position: absolute; inset: 0; transform: {{wall}}; transition: {{how2}}; pointer-events: none">
+<svg aria-hidden="true" width="393" height="852" viewBox="0 0 393 852"><rect y="432" width="393" height="420" fill="#DDE6DC"></rect><path d="M-28 408a28 28 0 0 1 56 0v30h-56z" fill="#1F3A6E" stroke="#F7FAF6" stroke-width="3"></path><path d="M28 408a28 28 0 0 1 56 0v30h-56z" fill="#1F3A6E" stroke="#F7FAF6" stroke-width="3"></path><path d="M84 408a28 28 0 0 1 56 0v30h-56z" fill="#1F3A6E" stroke="#F7FAF6" stroke-width="3"></path><path d="M140 408a28 28 0 0 1 56 0v30h-56z" fill="#1F3A6E" stroke="#F7FAF6" stroke-width="3"></path><path d="M196 408a28 28 0 0 1 56 0v30h-56z" fill="#1F3A6E" stroke="#F7FAF6" stroke-width="3"></path><path d="M252 408a28 28 0 0 1 56 0v30h-56z" fill="#1F3A6E" stroke="#F7FAF6" stroke-width="3"></path><path d="M308 408a28 28 0 0 1 56 0v30h-56z" fill="#1F3A6E" stroke="#F7FAF6" stroke-width="3"></path><path d="M364 408a28 28 0 0 1 56 0v30h-56z" fill="#1F3A6E" stroke="#F7FAF6" stroke-width="3"></path><rect y="436" width="393" height="16" fill="#1F3A6E"></rect><g fill="#22303A"><rect x="112" y="386" width="46" height="40" rx="20"></rect><rect x="234" y="386" width="46" height="40" rx="20"></rect></g></svg>
+<h1 style="position: absolute; left: 0; right: 0; top: 566px; margin: 0; text-align: center; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 78px; line-height: 90px; color: #22303A">cachette</h1></div>
+<button type="button" onClick="{{play}}" aria-label="Open Cachette" style="position: absolute; inset: 0; border: 0; padding: 0; background: transparent; cursor: pointer; pointer-events: {{catch}}"></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false, x: 196, y: 372 }; }
+componentWillUnmount() { clearTimeout(this.timer); }
+renderVals() {
+const open = this.state.open;
+const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const move = (what, time, wait) => calm ? 'opacity 0.2s' : what.split(',').map((w) => w + ' ' + time + 's cubic-bezier(.6,0,.2,1) ' + (open ? wait || 0 : 0) + 's').join(', ');
+const play = () => { if (open) return; this.setState({ open: true }); clearTimeout(this.timer); this.timer = setTimeout(() => this.setState({ open: false, x: 196, y: 372 }), 3200); };
+return { play, catch: open ? 'none' : 'auto', gone: open ? 0 : 1, sky: open ? 0 : 1, late: open ? '0.3s' : '0s', duck: open ? 'translateY(700px)' : 'none', wall: open ? 'translateY(480px)' : 'none', how: move('transform', 0.4), how2: move('transform', 0.6, 0.3) };
+}
+}
+</script>
+</body>
+</html>

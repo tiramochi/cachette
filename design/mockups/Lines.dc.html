@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Line map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;800&display=swap">
+<style>
+body{margin:0}
+a{color:#10202E}a:hover{color:#00558C}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 820px; height: 852px; display: flex; background: #FFFFFF; color: #10202E; font-family: 'M PLUS 1p', sans-serif; font-weight: 500; overflow: hidden">
+
+<div style="width: 393px; height: 852px; flex: none; box-sizing: border-box; display: flex; flex-direction: column; background: #FFFFFF; border-right: 1px solid #C3CCD3">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 8px 0 20px">
+<h1 style="margin: 0; font-weight: 800; font-size: 28px; line-height: 44px">穴場 Places</h1>
+<button type="button" style="height: 44px; padding: 0 12px; border: 0; background: transparent; color: #10202E; font-size: 15px; font-weight: 800">日本語</button>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 14px 20px 18px">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="7">
+<button type="button" onClick="{{l.pick}}" aria-label="{{l.name}}" aria-pressed="{{l.on}}" style="position: relative; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px; background: {{l.color}}; color: #FFFFFF; font-size: 20px; font-weight: 800; box-shadow: {{l.ring}}">{{l.code}}</button>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 20px; background: {{line.color}}; color: #FFFFFF">
+<h2 style="margin: 0; font-weight: 800; font-size: 24px; line-height: 30px">{{line.name}} line</h2>
+<span style="font-size: 16px">{{line.ja}}</span>
+</div>
+<div style="position: relative; flex: 1; min-height: 0; overflow: hidden; padding: 14px 20px 0">
+<div aria-hidden="true" style="position: absolute; left: 36px; top: 0; bottom: 0; width: 12px; background: {{line.color}}"></div>
+<sc-for list="{{stops}}" as="s" hint-placeholder-count="6">
+<a href="#" style="position: relative; display: flex; align-items: center; gap: 20px; height: 86px; color: #10202E; text-decoration: none">
+<span style="flex: none; width: 44px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 4px solid {{line.color}}; border-radius: 6px; background: #FFFFFF; font-size: 15px; font-weight: 800">{{s.no}}</span>
+<span style="min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 18px; line-height: 24px; font-weight: 800">{{s.name}}</span>
+<span style="font-size: 14px; line-height: 20px; color: #42525F">{{s.area}}</span>
+<sc-if value="{{s.change}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px"><span style="width: 18px; height: 18px; border-radius: 3px; background: {{s.changeColor}}; color: #FFFFFF; font-size: 12px; line-height: 18px; font-weight: 800; text-align: center">{{s.changeCode}}</span>{{s.change}}</span></sc-if>
+</span>
+</a>
+</sc-for>
+</div>
+</div>
+
+<div style="width: 427px; box-sizing: border-box; padding: 36px 36px 0 40px; background: #EEF2F5; display: flex; flex-direction: column; gap: 28px">
+<div>
+<h2 style="margin: 0 0 6px; font-weight: 800; font-size: 32px; line-height: 40px">Line map</h2>
+<p style="margin: 0; font-size: 16px; line-height: 25px">Each category is a train line and each place is a stop. A place in two categories becomes a transfer.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="7">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 32px; height: 32px; border-radius: 5px; background: {{l.color}}; color: #FFFFFF; font-size: 16px; line-height: 32px; font-weight: 800; text-align: center">{{l.code}}</span><span style="font-size: 16px; width: 110px">{{l.name}}</span><span aria-hidden="true" style="flex: 1; height: 8px; background: {{l.color}}"></span></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-weight: 800; font-size: 34px; line-height: 46px">江の島 Enoshima</p>
+<p style="margin: 0; font-size: 20px; line-height: 30px">神奈川県藤沢市 Fujisawa</p>
+<p style="margin: 4px 0 0; font-size: 14px">M PLUS 1p, one family in two weights</p>
+</div>
+<div style="background: #FFFFFF; border-bottom: 12px solid #C2410C; padding: 18px 20px 16px">
+<div style="display: flex; align-items: center; gap: 14px"><span style="width: 44px; height: 44px; box-sizing: border-box; border: 4px solid #C2410C; border-radius: 6px; font-size: 15px; line-height: 36px; font-weight: 800; text-align: center">S3</span><h3 style="margin: 0; font-weight: 800; font-size: 26px; line-height: 32px">Enoshima</h3></div>
+<p style="margin: 8px 0 14px; font-size: 15px; line-height: 22px">[Your note: why you send people here]</p>
+<div style="display: flex; gap: 10px"><button type="button" style="height: 44px; padding: 0 18px; border: 0; border-radius: 6px; background: #10202E; color: #FFFFFF; font-size: 16px; font-weight: 800">Open map</button><button type="button" style="height: 44px; padding: 0 16px; border: 2px solid #10202E; border-radius: 6px; background: #FFFFFF; color: #10202E; font-size: 16px; font-weight: 800">Copy address</button></div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":820,"height":852}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { code: 'N' }; }
+renderVals() {
+const L = [
+['S', 'Sightseeing', '観光', '#C2410C'], ['R', 'Restaurants', '食事', '#B4163C'], ['N', 'Nightlife', '夜', '#5B2A86'],
+['B', 'Shopping', '買い物', '#00558C'], ['E', 'Experiences', '体験', '#0F6B4F'], ['H', 'Hobbies', '趣味', '#7A5200'], ['M', 'Meetups', '集まり', '#3F4B55']
+];
+const P = {
+S: [['Asakusa Tourist Center', 'Asakusa'], ['Carrot Tower', 'Sangenjaya'], ['Enoshima', 'Fujisawa'], ['Kamakura', 'Kanagawa'], ['Kanazawa Station', 'Ishikawa'], ['Showa Kinen Park', 'Tachikawa']],
+R: [['Bulgari Ginza Bar', 'Ginza', 'N'], ['Frijoles', 'Shibuya'], ['Hotel Indigo', 'Shibuya', 'N'], ['Jojoen', 'Shibuya'], ['Ippudo Solamachi', 'Oshiage'], ['Rigoletto', 'Shibuya']],
+N: [['Bulgari Ginza Bar', 'Ginza', 'R'], ['Cosmo International Party', 'Tokyo', 'M'], ['Ginza Corridor Street', 'Ginza'], ['Hotel Indigo', 'Shibuya', 'R'], ['Rooftop Bar Piro', 'Ginza', 'R'], ['Tokyo International Parties', 'Tokyo', 'M']],
+B: [['Gotemba Premium Outlets', 'Gotemba'], ['Lumine Shinjuku', 'Shinjuku'], ['Lumine Yurakucho', 'Yurakucho'], ['Grandberry Park', 'Minami-Machida'], ['Northport Mall', 'Center-Kita']],
+E: [['Daikoku Parking Area', 'Yokohama'], ['Lake Yamanaka', 'Yamanashi'], ['Mickey House', 'Takadanobaba', 'M']],
+H: [['International Badminton', 'Kawasaki', 'M'], ['Showa Kinen Park Cycling', 'Tachikawa'], ['Tama Cycling Path', 'Futako-Tamagawa']],
+M: [['Cosmo International Party', 'Tokyo', 'N'], ['International Badminton', 'Kawasaki', 'H'], ['Mickey House', 'Takadanobaba', 'E'], ['Tokyo International Parties', 'Tokyo', 'N']]
+};
+const by = {};
+L.forEach(([code, name, ja, color]) => { by[code] = { code, name, ja, color }; });
+const cur = this.state.code;
+return {
+line: by[cur],
+lines: L.map(([code]) => ({ ...by[code], on: code === cur, ring: code === cur ? '0 0 0 3px #FFFFFF, 0 0 0 6px #10202E' : 'none', pick: () => this.setState({ code }) })),
+stops: P[cur].map(([name, area, c], i) => ({ no: cur + (i + 1), name, area, change: c ? 'Transfer to ' + by[c].name : '', changeCode: c || '', changeColor: c ? by[c].color : '#FFFFFF' }))
+};
+}
+}
+</script>
+</body>
+</html>

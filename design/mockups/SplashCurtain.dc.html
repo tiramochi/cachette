@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shop curtain splash</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: relative; width: 393px; height: 852px; overflow: hidden; background: #DDE6DC">
+<div style="position: absolute; inset: 0"><dc-import name="Meguri" start="contents" lang="en" hint-size="393px,852px"></dc-import></div>
+
+<div style="position: absolute; inset: 0; background: #F7FAF6; opacity: {{gone}}; transition: opacity 0.5s; pointer-events: none"><svg aria-hidden="true" width="393" height="852" viewBox="0 0 393 852"><rect y="0" width="393" height="760" fill="#DDE6DC"></rect><path d="M0 760H393V852H0Z" fill="#9FB0AE"></path><path d="M60 760v-110M333 760v-110" stroke="#22303A" stroke-width="7"></path><path d="M150 806q0-14 18-14t18 14v20q-18 10-36 0zM206 802q0-14 18-14t18 14v20q-18 10-36 0z" fill="#22303A"></path><path d="M155 812l13-12 13 12M211 808l13-12 13 12" fill="none" stroke="#B3261E" stroke-width="4" stroke-linecap="round"></path></svg></div>
+<h1 aria-label="Cachette" style="position: absolute; left: 0; top: 64px; margin: 0; width: 393px; height: 640px; font-weight: 400; pointer-events: none"><div style="position: absolute; left: 0.0px; top: 0; width: 98.25px; height: 640px; transform-origin: 50% 0; transform: {{p0}}; transition: {{how}}">
+<svg aria-hidden="true" width="99" height="640" viewBox="0 0 99 640" style="position: absolute; inset: 0"><path d="M0 0H99V622q-22 14-50 6T0 634Z" fill="#B3261E"></path><path d="M26 80q-6 260 2 548M74 40q7 280-3 584" fill="none" stroke="#22303A" stroke-width="2" opacity="0.22"></path><path d="M97.5 90V622" stroke="#22303A" stroke-width="2"></path></svg>
+<span style="position: absolute; left: 0; right: 0; top: 226px; text-align: center; font-family: 'Yuji Boku', serif; font-size: 80px; line-height: 100px; color: #F7FAF6">ca</span></div><div style="position: absolute; left: 98.25px; top: 0; width: 98.25px; height: 640px; transform-origin: 50% 0; transform: {{p1}}; transition: {{how}}">
+<svg aria-hidden="true" width="99" height="640" viewBox="0 0 99 640" style="position: absolute; inset: 0"><path d="M0 0H99V622q-22 14-50 6T0 634Z" fill="#B3261E"></path><path d="M26 80q-6 260 2 548M74 40q7 280-3 584" fill="none" stroke="#22303A" stroke-width="2" opacity="0.22"></path><path d="M97.5 90V622" stroke="#22303A" stroke-width="2"></path></svg>
+<span style="position: absolute; left: 0; right: 0; top: 226px; text-align: center; font-family: 'Yuji Boku', serif; font-size: 80px; line-height: 100px; color: #F7FAF6">ch</span></div><div style="position: absolute; left: 196.5px; top: 0; width: 98.25px; height: 640px; transform-origin: 50% 0; transform: {{p2}}; transition: {{how}}">
+<svg aria-hidden="true" width="99" height="640" viewBox="0 0 99 640" style="position: absolute; inset: 0"><path d="M0 0H99V622q-22 14-50 6T0 634Z" fill="#B3261E"></path><path d="M26 80q-6 260 2 548M74 40q7 280-3 584" fill="none" stroke="#22303A" stroke-width="2" opacity="0.22"></path><path d="M97.5 90V622" stroke="#22303A" stroke-width="2"></path></svg>
+<span style="position: absolute; left: 0; right: 0; top: 226px; text-align: center; font-family: 'Yuji Boku', serif; font-size: 80px; line-height: 100px; color: #F7FAF6">et</span></div><div style="position: absolute; left: 294.75px; top: 0; width: 98.25px; height: 640px; transform-origin: 50% 0; transform: {{p3}}; transition: {{how}}">
+<svg aria-hidden="true" width="99" height="640" viewBox="0 0 99 640" style="position: absolute; inset: 0"><path d="M0 0H99V622q-22 14-50 6T0 634Z" fill="#B3261E"></path><path d="M26 80q-6 260 2 548M74 40q7 280-3 584" fill="none" stroke="#22303A" stroke-width="2" opacity="0.22"></path><path d="M97.5 90V622" stroke="#22303A" stroke-width="2"></path></svg>
+<span style="position: absolute; left: 0; right: 0; top: 226px; text-align: center; font-family: 'Yuji Boku', serif; font-size: 80px; line-height: 100px; color: #F7FAF6">te</span></div></h1>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 74px; background: #22303A; border-bottom: 10px solid #1E6B4A; box-sizing: border-box; transform: {{rod}}; transition: {{how}}; pointer-events: none"></div>
+<button type="button" onClick="{{play}}" aria-label="Open Cachette" style="position: absolute; inset: 0; border: 0; padding: 0; background: transparent; cursor: pointer; pointer-events: {{catch}}"></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false, x: 196, y: 372 }; }
+componentWillUnmount() { clearTimeout(this.timer); }
+renderVals() {
+const open = this.state.open;
+const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const move = (what, time, wait) => calm ? 'opacity 0.2s' : what.split(',').map((w) => w + ' ' + time + 's cubic-bezier(.6,0,.2,1) ' + (open ? wait || 0 : 0) + 's').join(', ');
+const play = () => { if (open) return; this.setState({ open: true }); clearTimeout(this.timer); this.timer = setTimeout(() => this.setState({ open: false, x: 196, y: 372 }), 3200); };
+return { play, catch: open ? 'none' : 'auto', gone: open ? 0 : 1, rod: open ? 'translateY(-90px)' : 'none', how: move('transform', 0.8), p0: open ? 'translateX(-120px) rotate(16deg)' : 'none', p1: open ? 'translateX(-230px) rotate(22deg)' : 'none', p2: open ? 'translateX(230px) rotate(-22deg)' : 'none', p3: open ? 'translateX(120px) rotate(-16deg)' : 'none' };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add a place</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 393px; height: 852px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #F7FAF6; color: #22303A; font-family: 'Zen Maru Gothic', sans-serif; font-weight: 500">
+
+<sc-if value="{{isLock}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 14px 8px 0"><span style="display: inline-block; padding: 0 12px; font-family: 'Kaisei Decol', serif; font-size: 20px; line-height: 44px; font-weight: 700; color: #1F3A6E">Cachette</span></div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 20px 120px">
+<h1 style="margin: 0 0 6px; font-family: 'Kaisei Decol', serif; font-weight: 700; font-size: 32px; line-height: 40px">Add a place</h1>
+<p style="margin: 0 0 24px; font-size: 16px; line-height: 25px">This page is locked. Type your password to open it.</p>
+<label for="pw" style="font-size: 15px; line-height: 24px; font-weight: 700">Password</label>
+<input id="pw" type="password" autocomplete="off" style="height: 52px; box-sizing: border-box; width: 100%; margin: 4px 0 16px; padding: 0 16px; border: 2px solid #22303A; border-radius: 10px; background: #FFFFFF; color: #22303A; font: inherit; font-size: 18px">
+<button type="button" onClick="{{toFind}}" style="height: 52px; border: 0; border-radius: 26px; background: #1F3A6E; color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer">Open</button>
+</div>
+</sc-if>
+
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px 0 8px">
+<button type="button" onClick="{{back}}" style="height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border: 0; background: transparent; color: #22303A; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" fill="none" stroke="#22303A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Back</button>
+<span style="font-size: 15px">Step {{step}} of 3</span>
+</div>
+</sc-if>
+
+<sc-if value="{{isFind}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; padding: 8px 20px 0; display: flex; flex-direction: column">
+<h1 style="margin: 0 0 16px; font-family: 'Kaisei Decol', serif; font-weight: 700; font-size: 28px; line-height: 36px">What’s the place?</h1>
+<label for="q" style="font-size: 15px; line-height: 24px; font-weight: 700">Name or Meetup link</label>
+<div style="display: flex; gap: 8px; margin: 4px 0 22px">
+<input id="q" type="text" value="Nezu Shrine" style="flex: 1; min-width: 0; height: 50px; box-sizing: border-box; padding: 0 14px; border: 2px solid #22303A; border-radius: 10px; background: #FFFFFF; color: #22303A; font: inherit; font-size: 17px">
+<button type="button" style="height: 50px; padding: 0 20px; border: 0; border-radius: 25px; background: #1F3A6E; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Find</button>
+</div>
+<h2 style="margin: 0 0 8px; font-size: 15px; line-height: 24px; font-weight: 700">Found on Wikidata</h2>
+<button type="button" onClick="{{toForm}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border: 2px solid #1E6B4A; border-radius: 10px; background: #FFFFFF; color: #22303A; font: inherit; text-align: left; cursor: pointer">
+<span style="display: flex; flex-direction: column"><span style="font-size: 18px; line-height: 26px; font-weight: 700">Nezu Shrine</span><span style="font-size: 15px; line-height: 22px">根津神社, Bunkyo, Tokyo</span></span>
+<span style="flex: none; font-size: 16px; font-weight: 700; color: #1E6B4A">Use this</span>
+</button>
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 23px">You don’t have this place yet.</p>
+</div>
+<div style="flex: none; padding: 0 20px 24px"><button type="button" onClick="{{toForm}}" style="width: 100%; height: 50px; border: 2px solid #22303A; border-radius: 25px; background: transparent; color: #22303A; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Fill it in myself</button></div>
+</sc-if>
+
+<sc-if value="{{isForm}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; padding: 4px 20px 0; display: flex; flex-direction: column">
+<h1 style="margin: 0 0 12px; font-family: 'Kaisei Decol', serif; font-weight: 700; font-size: 28px; line-height: 36px">Check the details</h1>
+<label for="en" style="font-size: 15px; line-height: 22px; font-weight: 700">English name</label>
+<input id="en" type="text" value="Nezu Shrine" style="height: 46px; box-sizing: border-box; margin: 3px 0 12px; padding: 0 14px; border: 1.5px solid #5C6E73; border-radius: 10px; background: #FFFFFF; color: #22303A; font: inherit; font-size: 17px">
+<label for="ja" style="font-size: 15px; line-height: 22px; font-weight: 700">Japanese name</label>
+<input id="ja" type="text" value="根津神社" style="height: 46px; box-sizing: border-box; margin: 3px 0 12px; padding: 0 14px; border: 1.5px solid #5C6E73; border-radius: 10px; background: #FFFFFF; color: #22303A; font: inherit; font-size: 17px">
+<label for="city" style="font-size: 15px; line-height: 22px; font-weight: 700">City or ward</label>
+<select id="city" style="height: 46px; box-sizing: border-box; margin: 3px 0 12px; padding: 0 10px; border: 1.5px solid #5C6E73; border-radius: 10px; background: #FFFFFF; color: #22303A; font: inherit; font-size: 17px"><option>Bunkyo, Tokyo 文京区</option><option>Shibuya, Tokyo 渋谷区</option><option>Kamakura, Kanagawa 鎌倉市</option></select>
+<span id="cat" style="font-size: 15px; line-height: 22px; font-weight: 700">Pages</span>
+<div role="group" aria-labelledby="cat" style="display: flex; flex-wrap: wrap; gap: 8px; margin: 5px 0 12px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="7"><button type="button" onClick="{{c.tap}}" aria-pressed="{{c.on}}" style="height: 44px; padding: 0 14px; border: 1.5px solid {{c.edge}}; border-radius: 22px; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{c.name}}</button></sc-for>
+</div>
+<label for="note" style="font-size: 15px; line-height: 22px; font-weight: 700">Your note</label>
+<textarea id="note" placeholder="Why do you send people here?" style="height: 84px; box-sizing: border-box; margin: 3px 0 0; padding: 10px 14px; border: 1.5px solid #5C6E73; border-radius: 10px; background: #FFFFFF; color: #22303A; font: inherit; font-size: 17px; line-height: 25px; resize: none"></textarea>
+</div>
+<div style="flex: none; padding: 0 20px 24px"><button type="button" onClick="{{toStamp}}" style="width: 100%; height: 52px; border: 0; border-radius: 26px; background: #1F3A6E; color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer">Next</button></div>
+</sc-if>
+
+<sc-if value="{{isStamp}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; padding: 4px 20px 0; display: flex; flex-direction: column">
+<h1 style="margin: 0 0 12px; font-family: 'Kaisei Decol', serif; font-weight: 700; font-size: 28px; line-height: 36px">Make the stamp</h1>
+<div style="display: flex; gap: 20px; align-items: center">
+<svg width="150" height="150" viewBox="0 0 112 112" role="img" aria-label="Preview of the stamp" style="flex: none; transform: rotate(-5deg)"><g fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round"><circle cx="56" cy="56" r="52" stroke-width="4"></circle><circle cx="56" cy="56" r="45" stroke-width="1.5"></circle><path d="{{art}}" stroke-width="3"></path></g><text x="56" y="89" text-anchor="middle" font-family="'Kaisei Decol', serif" font-weight="700" font-size="14" fill="{{ink}}">根津</text></svg>
+<div style="flex: 1; min-width: 0">
+<label for="seal" style="font-size: 15px; line-height: 22px; font-weight: 700">Word on the stamp</label>
+<input id="seal" type="text" value="根津" style="width: 100%; height: 46px; box-sizing: border-box; margin: 3px 0 12px; padding: 0 14px; border: 1.5px solid #5C6E73; border-radius: 10px; background: #FFFFFF; color: #22303A; font: inherit; font-size: 17px">
+<div role="group" aria-label="Ink colour" style="display: flex; gap: 0; margin-left: -4px">
+<sc-for list="{{inks}}" as="i" hint-placeholder-count="4"><button type="button" onClick="{{i.tap}}" aria-label="{{i.name}}" aria-pressed="{{i.on}}" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 30px; height: 30px; border-radius: 15px; background: {{i.color}}; box-shadow: {{i.ring}}"></span></button></sc-for>
+</div>
+</div>
+</div>
+<div role="group" aria-label="Drawing" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 18px 0 24px">
+<sc-for list="{{arts}}" as="a" hint-placeholder-count="5"><button type="button" onClick="{{a.tap}}" aria-label="{{a.name}}" aria-pressed="{{a.on}}" style="height: 64px; padding: 0; border: 2px solid {{a.edge}}; border-radius: 10px; background: #FFFFFF; cursor: pointer"><svg width="52" height="52" viewBox="22 14 68 68" aria-hidden="true"><path d="{{a.d}}" fill="none" stroke="#22303A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></sc-for>
+</div>
+<div style="border-top: 1.5px solid #22303A; padding-top: 18px">
+<h2 style="margin: 0; font-family: 'Kaisei Decol', serif; font-weight: 700; font-size: 22px; line-height: 30px">What visitors will see</h2>
+<p style="margin: 6px 0 2px; font-size: 17px; line-height: 26px">[Address from Yahoo, live]</p>
+<p style="margin: 0 0 12px; font-size: 15px; line-height: 22px">Is this the right place?</p>
+<div style="display: flex; gap: 10px">
+<button type="button" onClick="{{yes}}" aria-pressed="{{right}}" style="flex: 1; height: 48px; padding: 0; border: 2px solid #1E6B4A; border-radius: 24px; background: {{yesBg}}; color: {{yesFg}}; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Yes</button>
+<button type="button" onClick="{{no}}" aria-pressed="{{wrong}}" style="flex: 1; height: 48px; padding: 0; border: 2px solid #22303A; border-radius: 24px; background: {{noBg}}; color: {{noFg}}; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">No</button>
+</div>
+<sc-if value="{{wrong}}" hint-placeholder-val="{{ false }}">
+<label for="addr" style="display: block; margin-top: 14px; font-size: 15px; line-height: 22px; font-weight: 700">Type the address yourself</label>
+<input id="addr" type="text" style="width: 100%; height: 46px; box-sizing: border-box; margin: 3px 0 0; padding: 0 14px; border: 1.5px solid #5C6E73; border-radius: 10px; background: #FFFFFF; color: #22303A; font: inherit; font-size: 17px">
+</sc-if>
+</div>
+</div>
+<div style="flex: none; padding: 0 20px 14px">
+<button type="button" style="width: 100%; height: 52px; border: 0; border-radius: 26px; background: #B3261E; color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer">Save on GitHub</button>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 20px; text-align: center"><a href="https://developer.yahoo.co.jp/sitemap/" style="color: #22303A">Web Services by Yahoo! JAPAN</a></p>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["lock","find","form","stamp"],"default":"lock"},"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { screen: props.start ?? 'lock', cats: { Sightseeing: true }, ink: '#B3261E', art: 0, ok: null };
+}
+renderVals() {
+const s = this.state, go = (o) => () => this.setState(o);
+const order = ['lock', 'find', 'form', 'stamp'], at = order.indexOf(s.screen);
+const A = [['Shrine gate', 'M30 34h52M34 42h44M40 34v38M72 34v38M28 30c18 5 38 5 56 0'], ['Trees', 'M40 72V54M40 54l-12 0 12-26 12 26zM70 72V58M70 58H60l10-22 10 22zM28 72h56'], ['Temple', 'M34 72h44M38 72V60h36v12M36 60l4-10h34l4 10M40 50V40h32v10M36 40l20-14 20 14'], ['Tower', 'M44 72V32h24v40M36 72h40M50 40h12M50 48h12M50 56h12M50 64h12M56 32V22'], ['Mountain', 'M26 72l22-38q8-6 16 0l22 38M42 46l6 5 8-6 8 6 6-5']];
+return {
+isLock: at === 0, open: at > 0, isFind: at === 1, isForm: at === 2, isStamp: at === 3, step: at,
+toFind: go({ screen: 'find' }), toForm: go({ screen: 'form' }), toStamp: go({ screen: 'stamp' }), back: go({ screen: order[Math.max(0, at - 1)] }),
+cats: ['Sightseeing', 'Restaurants', 'Nightlife', 'Shopping', 'Experiences', 'Hobbies', 'Meetups'].map((name) => { const on = !!s.cats[name]; return { name, on, edge: on ? '#1F3A6E' : '#5C6E73', bg: on ? '#1F3A6E' : '#FFFFFF', fg: on ? '#FFFFFF' : '#22303A', tap: go({ cats: { ...s.cats, [name]: !on } }) }; }),
+ink: s.ink, art: A[s.art][1],
+inks: [['Seal red', '#B3261E'], ['Indigo', '#1F3A6E'], ['Park green', '#1E6B4A'], ['Night purple', '#6A3C86']].map(([name, color]) => ({ name, color, on: color === s.ink, ring: color === s.ink ? '0 0 0 3px #F7FAF6, 0 0 0 5px #22303A' : 'none', tap: go({ ink: color }) })),
+arts: A.map(([name, d], i) => ({ name, d, on: i === s.art, edge: i === s.art ? '#22303A' : '#C5D0CB', tap: go({ art: i }) })),
+right: s.ok === true, wrong: s.ok === false, yes: go({ ok: true }), no: go({ ok: false }),
+yesBg: s.ok === true ? '#1E6B4A' : 'transparent', yesFg: s.ok === true ? '#FFFFFF' : '#1E6B4A', noBg: s.ok === false ? '#22303A' : 'transparent', noFg: s.ok === false ? '#FFFFFF' : '#22303A'
+};
+}
+}
+</script>
+</body>
+</html>

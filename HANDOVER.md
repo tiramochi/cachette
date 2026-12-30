@@ -13,4 +13,4 @@
 
 ## Good to know
 - The real Yahoo answers haven't been checked yet; only pretend ones were tested.
-- The design mockups are in the "Cachette design" canvas on claude.ai.
+- All designs, also the ones not picked, are in `design`. Nothing is needed from the old Claude chat.

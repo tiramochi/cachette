@@ -1,6 +1,7 @@
 # Prompts
 
-One line per prompt: what was asked → what Claude did.
+One line per prompt: what was asked → what Claude did. The story behind them is in
+[design/decisions.md](design/decisions.md).
 
 ## 2026-12-30
 
@@ -12,10 +13,11 @@ One line per prompt: what was asked → what Claude did.
 - The circles for places not stamped yet should be cuter and explain themselves → drew ideas to pick from.
 - Tiny stamps are nice, but "not been yet" isn't clear → drew four versions where colour only comes after a visit.
 - Pencil sketch, push it → built the tiny stamps with a key, pushed.
+- Save all design systems and a summary of the prompts for when the chat is deleted → the `design` folder.
 
 ## 2026-12-29
 
 - Read the repo, plan a rewrite by the house rules, suggest designs, look for secrets → a plan, five mockups, one Yahoo app ID found.
 - I like the stamp book; rename the app to 巡り → drew all screens with the new name.
 - Keep Yahoo and fix it; add a page to add places, with a password from a repo secret → found the cause, drew the add page.
-- Push it and tell me where to set the secret → built, tested and pushed 巡り.
+- Leave Yahoo's AI rule aside, push it and tell me where to set the secret → kept Yahoo's rule, it didn't block anything; built, tested and pushed 巡り.

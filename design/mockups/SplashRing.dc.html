@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hidden dot splash</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: relative; width: 393px; height: 852px; overflow: hidden; background: #DDE6DC">
+<div style="position: absolute; inset: 0"><dc-import name="Meguri" start="contents" lang="en" hint-size="393px,852px"></dc-import></div>
+
+<div style="position: absolute; inset: 0; background: #DDE6DC; opacity: {{bg}}; transition: opacity 0.3s ease 0.55s; pointer-events: none"></div>
+<svg role="img" aria-label="Cachette logo: a letter C with a dot hiding inside" width="393" height="852" viewBox="0 0 393 852" style="position: absolute; inset: 0; opacity: {{bg}}; transition: opacity 0.3s ease 0.55s; pointer-events: none">
+<g transform="translate(16 0)"><g style="transform-origin: 196px 372px; transform: {{spin}}; transition: {{how}}"><path d="M289 288A126 126 0 1 0 289 456" fill="none" stroke="#1F3A6E" stroke-width="46" stroke-linecap="round"></path></g>
+<circle cx="214" cy="372" r="36" fill="#B3261E" style="transform-origin: 214px 372px; transform: {{dot}}; transition: {{how2}}"></circle></g>
+</svg>
+<h1 style="position: absolute; left: 0; right: 0; top: 596px; margin: 0; text-align: center; font-family: 'Zen Maru Gothic', sans-serif; font-weight: 900; font-size: 50px; line-height: 64px; color: #1F3A6E; opacity: {{gone}}; transition: opacity 0.2s; pointer-events: none">cachette</h1>
+<button type="button" onClick="{{play}}" aria-label="Open Cachette" style="position: absolute; inset: 0; border: 0; padding: 0; background: transparent; cursor: pointer; pointer-events: {{catch}}"></button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false, x: 196, y: 372 }; }
+componentWillUnmount() { clearTimeout(this.timer); }
+renderVals() {
+const open = this.state.open;
+const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const move = (what, time, wait) => calm ? 'opacity 0.2s' : what.split(',').map((w) => w + ' ' + time + 's cubic-bezier(.6,0,.2,1) ' + (open ? wait || 0 : 0) + 's').join(', ');
+const play = () => { if (open) return; this.setState({ open: true }); clearTimeout(this.timer); this.timer = setTimeout(() => this.setState({ open: false, x: 196, y: 372 }), 3200); };
+return { play, catch: open ? 'none' : 'auto', gone: open ? 0 : 1, bg: open ? 0 : 1, spin: open && !calm ? 'rotate(180deg)' : 'none', dot: open && !calm ? 'translateX(-420px)' : 'none', how: move('transform', 0.35), how2: move('transform', 0.45, 0.3) };
+}
+}
+</script>
+</body>
+</html>

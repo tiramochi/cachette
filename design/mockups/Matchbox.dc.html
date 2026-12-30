@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Matchbox labels</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#FBEBC4}a:hover{color:#F2B01E}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 820px; height: 852px; display: flex; background: #0E4B4A; color: #FBEBC4; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 500; overflow: hidden">
+
+<div style="width: 393px; height: 852px; flex: none; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 8px 0 20px">
+<h1 style="margin: 0; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: 28px; line-height: 44px">穴場 Places</h1>
+<button type="button" style="height: 44px; padding: 0 12px; border: 0; background: transparent; color: #FBEBC4; font-size: 15px; font-weight: 700">日本語</button>
+</div>
+<div style="display: flex; gap: 20px; padding: 6px 20px 0; white-space: nowrap; overflow: hidden">
+<button type="button" style="height: 44px; padding: 0; border: 0; background: transparent; color: #FBEBC4; font-size: 16px; font-weight: 700">Sightseeing</button>
+<button type="button" aria-pressed="true" style="height: 44px; padding: 0; border: 0; border-bottom: 4px solid #F2B01E; background: transparent; color: #F2B01E; font-size: 16px; font-weight: 700">Restaurants</button>
+<button type="button" style="height: 44px; padding: 0; border: 0; background: transparent; color: #FBEBC4; font-size: 16px; font-weight: 700">Nightlife</button>
+<button type="button" style="height: 44px; padding: 0; border: 0; background: transparent; color: #FBEBC4; font-size: 16px; font-weight: 700">Shopping</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; padding: 20px 20px 0">
+<sc-for list="{{boxes}}" as="b" hint-placeholder-count="6">
+<a href="#" style="display: flex; flex-direction: column; height: 226px; box-sizing: border-box; padding: 6px; background: {{b.paper}}; color: {{b.ink}}; text-decoration: none">
+<span style="flex: 1; min-height: 0; display: flex; flex-direction: column; border: 2.5px solid {{b.ink}}">
+<svg width="100%" height="112" viewBox="0 0 150 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block; background: {{b.ink}}">
+<path d="{{b.shape}}" fill="{{b.paper}}"></path><path d="{{b.shape2}}" fill="{{b.pop}}"></path>
+</svg>
+<span style="flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 8px; text-align: center">
+<span style="font-family: 'Dela Gothic One', sans-serif; font-size: 17px; line-height: 22px">{{b.name}}</span>
+<span style="margin-top: 4px; font-size: 14px; line-height: 18px; font-weight: 700">{{b.area}}</span>
+</span>
+</span>
+</a>
+</sc-for>
+</div>
+</div>
+
+<div style="width: 427px; box-sizing: border-box; padding: 36px 36px 0 40px; background: #FBEBC4; color: #0E3B3A; display: flex; flex-direction: column; gap: 28px">
+<div>
+<h2 style="margin: 0 0 8px; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: 30px; line-height: 38px">Matchbox labels</h2>
+<p style="margin: 0; font-size: 16px; line-height: 25px">Old coffee shops and bars gave out matchboxes with their own label. Each place gets one, printed in three inks.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<div><div style="height: 54px; background: #0E4B4A"></div><p style="margin: 6px 0 0; font-size: 14px">Counter green</p></div>
+<div><div style="height: 54px; background: #C42A17"></div><p style="margin: 6px 0 0; font-size: 14px">Match red</p></div>
+<div><div style="height: 54px; background: #F2B01E"></div><p style="margin: 6px 0 0; font-size: 14px">Lamp yellow</p></div>
+<div><div style="height: 54px; box-sizing: border-box; background: #FBEBC4; border: 2px solid #0E3B3A"></div><p style="margin: 6px 0 0; font-size: 14px">Label paper</p></div>
+<div><div style="height: 54px; background: #1D2B53"></div><p style="margin: 6px 0 0; font-size: 14px">Midnight</p></div>
+<div><div style="height: 54px; background: #0E3B3A"></div><p style="margin: 6px 0 0; font-size: 14px">Print</p></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-family: 'Dela Gothic One', sans-serif; font-size: 30px; line-height: 40px">喫茶 Enoshima</p>
+<p style="margin: 0; font-size: 14px">Dela Gothic One for names only</p>
+<p style="margin: 10px 0 0; font-size: 20px; line-height: 28px; font-weight: 700">神奈川県藤沢市 Fujisawa</p>
+<p style="margin: 0; font-size: 14px">Zen Kaku Gothic New for everything else</p>
+</div>
+<div style="padding: 7px; background: #C42A17"><div style="border: 2.5px solid #FBEBC4; padding: 16px 18px 18px; color: #FFFFFF">
+<h3 style="margin: 0; font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: 24px; line-height: 30px">Rigoletto</h3>
+<p style="margin: 6px 0 14px; font-size: 16px; line-height: 23px">[Your note: what to order]</p>
+<div style="display: flex; gap: 10px"><button type="button" style="height: 44px; padding: 0 18px; border: 0; background: #F2B01E; color: #0E3B3A; font-size: 16px; font-weight: 700">Open map</button><button type="button" style="height: 44px; padding: 0 14px; border: 2px solid #FFFFFF; background: transparent; color: #FFFFFF; font-size: 16px; font-weight: 700">Copy address</button></div>
+</div></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":820,"height":852}}'>
+class Component extends DCLogic {
+renderVals() {
+const P = '#FBEBC4', R = '#C42A17', Y = '#F2B01E', N = '#1D2B53', G = '#0E3B3A';
+return { boxes: [
+{ name: 'Rigoletto', area: 'Shibuya', paper: P, ink: R, pop: Y, shape: 'M48 18h54c0 30-10 44-22 47v25h16v6H54v-6h16V65C58 62 48 48 48 18z', shape2: 'M54 34h42c-2 16-9 24-21 26-12-2-19-10-21-26z' },
+{ name: 'Ippudo', area: 'Solamachi', paper: Y, ink: G, pop: R, shape: 'M28 54h94c0 24-14 36-28 40v6H56v-6C42 90 28 78 28 54z', shape2: 'M88 12l6 2-22 36h-7zM104 14l6 3-26 33h-8z' },
+{ name: 'Pancake', area: 'Omotesando', paper: P, ink: N, pop: Y, shape: 'M30 84h90v8H30zM38 68c0-8 74-8 74 0s-74 8-74 0zM38 52c0-8 74-8 74 0s-74 8-74 0z', shape2: 'M42 36c0-8 66-8 66 0s-66 8-66 0zM68 18h16v12H68z' },
+{ name: 'Sarabeth’s', area: 'Marunouchi', paper: P, ink: G, pop: Y, shape: 'M75 14c34 0 48 18 44 42s-22 42-48 40-44-20-40-44 18-38 44-38z', shape2: 'M75 36a20 20 0 1 0 .1 0z' },
+{ name: 'Jojoen', area: 'Shibuya', paper: P, ink: R, pop: Y, shape: 'M24 76h102v8H24zM30 88h6v14h-6zM114 88h6v14h-6zM40 62h70v8H40z', shape2: 'M75 8c4 14 20 20 20 34 0 10-8 16-20 16s-20-6-20-16c0-8 6-12 8-18 4 4 6 6 8 10 4-8 6-16 4-26z' },
+{ name: 'Frijoles', area: 'Dogenzaka', paper: Y, ink: N, pop: R, shape: 'M20 80c4-40 28-58 55-58s51 18 55 58z', shape2: 'M34 80c5-28 20-42 41-42s36 14 41 42z' }
+] };
+}
+}
+</script>
+</body>
+</html>
