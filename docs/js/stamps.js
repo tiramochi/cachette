@@ -3,6 +3,7 @@
 import { t } from "./text.js";
 import { make, say } from "./page.js";
 
+// These names come from the app's old name. Changing them would lose people's stamps.
 const PLACE_TO_SAVE = "meguri-stamps";
 const SVG = "http://www.w3.org/2000/svg";
 let inked = new Set();
@@ -56,7 +57,7 @@ export function drawStamp(stamp, drawings, isOn, label = "") {
 export function saveCopy() {
   const file = new Blob([JSON.stringify({ app: "meguri", stamps: [...inked] }, null, 2)], { type: "application/json" });
   const address = URL.createObjectURL(file);
-  const link = make("a", { href: address, download: "meguri-stamps.json" });
+  const link = make("a", { href: address, download: "cachette-stamps.json" });
   document.body.append(link);
   link.click();
   link.remove();

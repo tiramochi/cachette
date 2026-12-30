@@ -1,6 +1,6 @@
 {
-  "name": "巡り",
-  "short_name": "巡り",
+  "name": "Cachette",
+  "short_name": "Cachette",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#dde6dc",

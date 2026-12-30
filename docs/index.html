@@ -3,16 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>巡り</title>
+  <title>Cachette</title>
   <meta name="theme-color" content="#dde6dc">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-180.png">
-  <meta name="apple-mobile-web-app-title" content="巡り">
+  <meta name="apple-mobile-web-app-title" content="Cachette">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- The opening screen: places of eight letters, and one word hiding between them.
+       It is written here, not in a script, so it shows at once. js/opening.js moves it away. -->
+  <div id="opening" aria-hidden="true">
+    <div class="letters">
+      <p><i>k</i><i>a</i><i>m</i><i>a</i><i>k</i><i>u</i><i>r</i><i>a</i></p>
+      <p><i>e</i><i>n</i><i>o</i><i>s</i><i>h</i><i>i</i><i>m</i><i>a</i></p>
+      <p><i>s</i><i>h</i><i>i</i><i>n</i><i>j</i><i>u</i><i>k</i><i>u</i></p>
+      <p><i>y</i><i>o</i><i>k</i><i>o</i><i>h</i><i>a</i><i>m</i><i>a</i></p>
+      <p class="hidden-word"><i>c</i><i>a</i><i>c</i><i>h</i><i>e</i><i>t</i><i>t</i><i>e</i><svg viewBox="0 0 352 76" preserveAspectRatio="none"><path d="M40 8C120 1 250 2 316 8c40 5 40 56-4 60C230 75 110 75 36 68-4 63-2 13 48 6"/></svg></p>
+      <p><i>k</i><i>a</i><i>n</i><i>a</i><i>z</i><i>a</i><i>w</i><i>a</i></p>
+      <p><i>y</i><i>a</i><i>m</i><i>a</i><i>n</i><i>a</i><i>k</i><i>a</i></p>
+      <p><i>k</i><i>a</i><i>w</i><i>a</i><i>s</i><i>a</i><i>k</i><i>i</i></p>
+      <p><i>f</i><i>u</i><i>j</i><i>i</i><i>s</i><i>a</i><i>w</i><i>a</i></p>
+      <p><i>h</i><i>a</i><i>r</i><i>a</i><i>j</i><i>u</i><i>k</i><i>u</i></p>
+    </div>
+  </div>
+
   <main id="app"></main>
   <div id="message" role="status"></div>
 

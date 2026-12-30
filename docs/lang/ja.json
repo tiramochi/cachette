@@ -30,7 +30,6 @@
   "openWebsite": "サイトを開く",
   "cantLoad": "読み込めませんでした。接続を確認して、もう一度お試しください。",
   "tryAgain": "もう一度",
-
   "addTitle": "場所を追加",
   "addLocked": "このページには鍵がかかっています。",
   "addNotReady": "パスワードがまだありません。先にGitHubで設定してください。",
@@ -87,5 +86,24 @@
   "checkRight": "正しい市区町村で見つかりました",
   "checkWrong": "見つかりません。住所を入力してください",
   "checkTyped": "自分で入力した住所",
-  "checkNone": "決まった場所なし"
+  "checkNone": "決まった場所なし",
+  "whereNext": "次はどこ？",
+  "another": "別の場所",
+  "allFound": "全部見つけました",
+  "yourPlaces": "登録した場所",
+  "findYours": "登録した場所を探す",
+  "change": "変更",
+  "noneMatch": "その名前の場所はありません。",
+  "changeStamp": "スタンプを変える",
+  "ownAddress": "住所（空ならYahoo!を使用）",
+  "removePlace": "この場所を消す",
+  "removeAsk": "{name}を消しますか？",
+  "removeInfo": "アプリから全員分なくなります。あとでClaudeがメモごと戻せます。",
+  "removeOnGitHub": "GitHubで消す",
+  "keepIt": "残す",
+  "nothingChanged": "まだ何も変わっていません。",
+  "oneMoreTap": "あと一回タップ",
+  "commitInfo": "GitHubで「Commit changes」を2回押してください。1〜2分でアプリに出ます。",
+  "openGitHub": "もう一度GitHubを開く",
+  "backToPlaces": "登録した場所に戻る"
 }

@@ -1,7 +1,7 @@
 // The password screen in front of the add page.
 
 import { t, startLanguage } from "./text.js";
-import { make, show } from "./page.js";
+import { make, homeLink, show } from "./page.js";
 import { unlock } from "./unlock.js";
 
 // Gets the scrambled add page. It's missing until the repo secret is set.
@@ -18,9 +18,9 @@ function run(code) {
 // Shows the password box, or says that there's no password yet.
 async function start() {
   await startLanguage();
-  document.title = `巡り ${t("addTitle")}`;
+  document.title = `Cachette: ${t("addTitle")}`;
   const locked = await getLocked().catch(() => null);
-  const home = make("header", { class: "top" }, make("a", { class: "quiet home", href: "../", lang: "ja", "aria-label": t("backToStart") }, "巡り"));
+  const home = make("header", { class: "top" }, homeLink("../", t("backToStart")));
   if (!locked) {
     show(make("div", {}, home, make("div", { class: "form lock" }, make("h1", {}, t("addTitle")), make("p", {}, t("addNotReady")))));
     return;
@@ -30,7 +30,7 @@ async function start() {
   const problem = make("p", { class: "problem", role: "alert" });
   const form = make("form", { class: "form lock" },
     make("h1", {}, t("addTitle")), make("p", {}, t("addLocked")),
-    make("input", { type: "text", name: "username", value: "meguri", autocomplete: "username", hidden: true }),
+    make("input", { type: "text", name: "username", value: "cachette", autocomplete: "username", hidden: true }),
     make("label", { for: "password" }, t("password")), box, open, problem);
   form.addEventListener("submit", async (event) => {
     event.preventDefault();

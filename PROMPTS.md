@@ -2,6 +2,15 @@
 
 One line per prompt: what was asked → what Claude did.
 
+## 2026-12-30
+
+- New name Cachette; show different mockups of an opening screen with a logo → drew six moving ideas and their logos. Nothing in the app changed yet.
+- I like the word search, not its logo; I updated the secret → ran Publish, built the opening screen (not pushed yet), drew six new logos.
+- What can go at the top instead of the app name? → drew three ideas.
+- Can I delete or edit places? → not on the add page yet; drew the screens for it.
+- Circled pin logo; a house rule about Apple's guide and the top of the screen; follow the phone's language; push → built all of it with the change and remove screens, pushed.
+- The circles for places not stamped yet should be cuter and explain themselves → drew ideas to pick from.
+
 ## 2026-12-29
 
 - Read the repo, plan a rewrite by the house rules, suggest designs, look for secrets → a plan, five mockups, one Yahoo app ID found.

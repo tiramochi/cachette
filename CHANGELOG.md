@@ -1,5 +1,15 @@
 # Change log
 
+## 2026-12-30 · Cachette
+- **Idea:** Every place is a hiding spot, so the app is now called Cachette. The top of the first page only said the app's name, which helps nobody.
+- **Asked for:** the new name, the word search opening screen, the circled pin logo, something useful at the top, a way to change and remove places, and the phone's language as the start.
+- **Changed:**
+  - An opening screen with place names, where "cachette" hides. A tap skips it.
+  - The first page starts with "Where to next?" and suggests a place that isn't stamped yet.
+  - The add page lists every place, with **Change** and **Remove this place**.
+  - The app follows the phone's language. Before, it saved the first one it saw and stuck to it.
+  - A house replaces the name as the way home. Two new house rules.
+
 ## 2026-12-29 · 巡り, the stamp book
 - **Idea:** The old site was slow, showed some places in the wrong city, and looked like any other site.
 - **Asked for:** the stamp book design, the name 巡り, Yahoo kept but fixed, a password-locked page to add places, and the house rules.

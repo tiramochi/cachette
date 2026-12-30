@@ -30,7 +30,6 @@
   "openWebsite": "Open website",
   "cantLoad": "The places didn’t load. Check your connection and try again.",
   "tryAgain": "Try again",
-
   "addTitle": "Add a place",
   "addLocked": "This page is locked. Type your password.",
   "addNotReady": "This page has no password yet. Set the repo secret first.",
@@ -87,5 +86,24 @@
   "checkRight": "Found in the right city",
   "checkWrong": "Not found, type the address",
   "checkTyped": "Address typed by you",
-  "checkNone": "No fixed place"
+  "checkNone": "No fixed place",
+  "whereNext": "Where to next?",
+  "another": "Another",
+  "allFound": "You found them all",
+  "yourPlaces": "Your places",
+  "findYours": "Find one of your places",
+  "change": "Change",
+  "noneMatch": "No place has that name.",
+  "changeStamp": "Change stamp",
+  "ownAddress": "Address (leave empty to use Yahoo)",
+  "removePlace": "Remove this place",
+  "removeAsk": "Remove {name}?",
+  "removeInfo": "It disappears from the app for everyone. Claude can bring it back later, with your note.",
+  "removeOnGitHub": "Remove on GitHub",
+  "keepIt": "Keep it",
+  "nothingChanged": "Nothing has changed yet.",
+  "oneMoreTap": "One more tap",
+  "commitInfo": "On GitHub, tap “Commit changes” twice. The app updates in a minute or two.",
+  "openGitHub": "Open GitHub again",
+  "backToPlaces": "Back to your places"
 }

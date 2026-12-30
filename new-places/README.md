@@ -1,1 +1,1 @@
-The add page saves new places here. GitHub then moves them into `docs/data/places.json` by itself.
+The add page saves new, changed and removed places here. GitHub then puts them into `docs/data/places.json` by itself.

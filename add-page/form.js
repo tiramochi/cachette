@@ -1,23 +1,40 @@
-// The add page: three steps to make a new place, then GitHub saves it.
+// The add page: a list of all places, to add, change or remove one. GitHub saves it.
 // GitHub scrambles this file with the repo secret before it goes online.
 
 import { t, inLanguage } from "../js/text.js";
-import { make, button, show, yahooCredit, readData } from "../js/page.js";
+import { make, button, homeLink, outsideLink, show, yahooCredit, readData } from "../js/page.js";
 import { CATEGORIES, INKS, isMeetupLink } from "../js/places.js";
 import { drawStamp } from "../js/stamps.js";
-import { findAddress } from "../js/yahoo.js";
+import { findAddress, plain } from "../js/yahoo.js";
 import { REPO } from "../js/config.js";
 import { searchWikidata } from "../js/wikidata.js";
 import { makeId, suggestStamp, sameName, nameFromMeetup } from "../js/suggest.js";
 
-const [places, drawings, cities] = await Promise.all([readData("places"), readData("drawings"), readData("cities")]);
+let [places, drawings, cities] = await Promise.all([readData("places"), readData("drawings"), readData("cities")]);
 
 // What has been filled in so far.
 let draft;
 
 // Empties the form.
 function startOver() {
-  draft = { name: "", nameJa: "", city: "", url: "", note: "", address: "", pages: new Set(), stamp: null, touched: false, right: null };
+  draft = { name: "", nameJa: "", city: "", url: "", note: "", address: "", pages: new Set(), stamp: null, touched: false, right: null, old: null };
+}
+
+// Fills the form with a place that's already in the app.
+function startFrom(place) {
+  draft = {
+    name: place.name, nameJa: place.nameJa ?? "", city: place.city ?? "", url: place.url ?? "", note: inLanguage(place, "note"), address: place.address ?? "",
+    pages: new Set(place.categories), stamp: { ...place.stamp }, touched: true, right: place.address ? false : place.search ? true : null, old: place,
+  };
+}
+
+// Finds a place that already has this name. The place being changed doesn't count.
+const twin = () => places.find((place) => place !== draft.old && sameName(place, draft));
+
+// Gives the words Yahoo should look for. Some places have special ones, and those stay.
+function searchWords() {
+  const { old } = draft;
+  return old?.search && old.search !== old.nameJa ? old.search : draft.nameJa || draft.name;
 }
 
 // Writes a city the way the list shows it.
@@ -43,6 +60,47 @@ function formBody(problem, ...parts) {
   body.addEventListener("input", clear);
   body.addEventListener("click", clear);
   return body;
+}
+
+// The first screen: every place, with a way to change it.
+function listScreen(direction) {
+  const list = make("div", { class: "your-places" });
+  const box = make("input", { type: "search", "aria-label": t("findYours"), placeholder: t("findYours"), oninput: () => draw(box.value) });
+
+  // Shows the places that fit what is typed.
+  function draw(words) {
+    const fits = places.filter((place) => !plain(words) || [place.name, place.nameJa, place.area, place.areaJa].some((text) => plain(text).includes(plain(words))));
+    list.replaceChildren(...fits.map((place) => make("button", { type: "button", class: "your-place", onclick: () => { startFrom(place); detailsStep("forward"); } },
+      drawStamp({ ...place.stamp, word: "" }, drawings, true), make("span", {}, make("b", {}, inLanguage(place, "name")), inLanguage(place, "area")), make("i", {}, t("change")))));
+    if (!fits.length) list.append(make("p", { class: "form" }, t("noneMatch")));
+  }
+  draw("");
+
+  show(make("div", {}, make("header", { class: "top" }, homeLink("../", t("backToStart"))),
+    make("div", { class: "form" }, make("h1", {}, t("yourPlaces")), box, list),
+    make("footer", { class: "actions stay" }, button("main", t("addTitle"), () => findStep("forward")), button("second", t("checkAll"), checkAllScreen))), direction);
+}
+
+// Asks before removing a place.
+function removeScreen() {
+  const { old } = draft;
+  show(make("div", {}, top(() => detailsStep("back-in")),
+    make("div", { class: "form ask" }, drawStamp(old.stamp, drawings, true), make("h1", {}, t("removeAsk", { name: inLanguage(old, "name") })), make("p", {}, t("removeInfo"))),
+    make("footer", { class: "actions" }, button("main danger", t("removeOnGitHub"), () => sendToGitHub({ id: old.id, remove: true })), button("second dark", t("keepIt"), () => detailsStep("back-in")))), "forward");
+}
+
+// Opens GitHub's "new file" page, already filled in, and explains the last tap.
+function sendToGitHub(content) {
+  const address = `https://github.com/${REPO}/new/main?${new URLSearchParams({ filename: `new-places/${content.id}.json`, value: `${JSON.stringify(content, null, 2)}\n` })}`;
+  window.open(address, "_blank", "noopener");
+  // Goes back to the list with the newest places.
+  async function goBack() {
+    places = await readData("places").catch(() => places);
+    listScreen("back-in");
+  }
+  show(make("div", {}, make("header", { class: "top" }, homeLink("../", t("backToStart"))),
+    make("div", { class: "form ask" }, make("h1", {}, t("oneMoreTap")), make("p", {}, t("commitInfo"))),
+    make("footer", { class: "actions" }, button("main", t("backToPlaces"), goBack), outsideLink("second", t("openGitHub"), address))), "forward");
 }
 
 // Step 1: find the place, or go on by hand.
@@ -88,13 +146,14 @@ function findStep(direction) {
     detailsStep("forward");
   }
 
-  show(make("div", {}, make("header", { class: "top" }, make("a", { class: "quiet home", href: "../", lang: "ja", "aria-label": t("backToStart") }, "巡り"), make("span", { class: "quiet" }, t("step", { now: 1 }))),
+  show(make("div", {}, top(() => listScreen("back-in"), 1),
     make("div", { class: "form" }, make("h1", {}, t("whatPlace")), make("label", { for: "find" }, t("nameOrLink")), line, results),
-    make("footer", { class: "actions" }, button("second", t("checkAll"), () => checkAllScreen()), button("second dark", t("fillInMyself"), byHand))), direction);
+    make("footer", { class: "actions" }, button("second dark", t("fillInMyself"), byHand))), direction);
 }
 
-// Step 2: names, city, pages, link and note.
+// Step 2: names, city, pages, link and note. Also the screen to change a place.
 function detailsStep(direction) {
+  const { old } = draft;
   const problem = make("p", { class: "problem", role: "alert" });
   const chips = CATEGORIES.filter((one) => one !== "meetups").map((one) => {
     const chip = button("chip", t(one), () => {
@@ -105,26 +164,41 @@ function detailsStep(direction) {
   });
   const list = make("datalist", { id: "cities" }, ...[...cityCodes.keys()].map((name) => make("option", { value: name })));
 
-  // Checks this step before going on.
-  function next() {
+  // Checks this step. True when everything needed is there.
+  function isFine() {
     const wrong = !draft.name && !draft.nameJa ? "needName"
       : !draft.city && !isMeetupLink(draft.url) ? "needCity"
       : !draft.pages.size && !isMeetupLink(draft.url) ? "needPage"
       : draft.url && !/^https:\/\/\S+$/.test(draft.url) ? "needLink" : "";
-    const have = places.find((place) => sameName(place, draft));
+    const have = twin();
     problem.textContent = wrong ? t(wrong) : have ? t("alreadyThere", { name: inLanguage(have, "name") }) : "";
-    if (!problem.textContent) stampStep("forward");
+    return !problem.textContent;
   }
 
-  show(make("div", {}, top(() => findStep("back-in"), 2),
-    formBody(problem, make("h1", {}, t("checkDetails")),
+  // Goes on to the stamp and the address.
+  const next = () => { if (isFine()) stampStep("forward"); };
+
+  // Saves a change. A new name or city means Yahoo's address must be looked at first.
+  function saveChange() {
+    if (!isFine()) return;
+    if (draft.address) draft.right = false;
+    else if (draft.city && (draft.city !== old.city || searchWords() !== old.search)) { draft.right = null; return stampStep("forward"); }
+    else draft.right = draft.city ? true : null;
+    const place = finishedPlace();
+    if (JSON.stringify(place) === JSON.stringify(old)) { problem.textContent = t("nothingChanged"); return; }
+    sendToGitHub({ ...place, change: true });
+  }
+
+  show(make("div", {}, old ? top(() => listScreen("back-in")) : top(() => findStep("back-in"), 2),
+    formBody(problem, old ? make("div", { class: "change-top" }, make("h1", {}, inLanguage(old, "name")), make("button", { type: "button", onclick: next }, t("changeStamp"), drawStamp(draft.stamp, drawings, true))) : make("h1", {}, t("checkDetails")),
       ...field("name", t("englishName"), draft.name, (text) => { draft.name = text; }),
       ...field("nameJa", t("japaneseName"), draft.nameJa, (text) => { draft.nameJa = text; }, { lang: "ja" }),
       ...field("city", t("city"), cityName(draft.city), (text) => { draft.city = cityCodes.get(text) ?? ""; }, { list: "cities", placeholder: t("cityHelp") }), list,
+      ...(old && old.city ? field("address", t("ownAddress"), draft.address, (text) => { draft.address = text; }, { lang: "ja" }) : []),
       make("span", { class: "label", id: "pages" }, t("pages")), make("div", { class: "chips", role: "group", "aria-labelledby": "pages" }, ...chips),
       ...field("url", t("link"), draft.url, (text) => { draft.url = text; }, { type: "url", placeholder: "https://" }),
       ...field("note", t("yourNote"), draft.note, (text) => { draft.note = text; }, { placeholder: t("noteHelp") }, "textarea")),
-    make("footer", { class: "actions" }, button("main", t("next"), next))), direction);
+    make("footer", { class: "actions" }, ...(old ? [button("main", t("saveOnGitHub"), saveChange), button("second danger", t("removePlace"), removeScreen)] : [button("main", t("next"), next)]))), direction);
 }
 
 // Step 3: make the stamp, check the address and save.
@@ -180,7 +254,7 @@ function stampStep(direction) {
   // Asks Yahoo, so the owner sees exactly what visitors will see.
   async function ask() {
     answer.textContent = t("findingAddress");
-    const address = await findAddress({ search: draft.nameJa || draft.name, city: draft.city });
+    const address = await findAddress({ search: searchWords(), city: draft.city });
     answer.textContent = address ?? t("noAddress");
     yes.disabled = !address;
     if (!address) decide(false);
@@ -192,12 +266,10 @@ function stampStep(direction) {
     const wrong = !draft.stamp.word ? "needWord" : hasSpot && draft.right !== true && !draft.address ? "needAddress" : "";
     problem.textContent = wrong ? t(wrong) : "";
     if (wrong) return;
-    const place = finishedPlace();
-    const address = `https://github.com/${REPO}/new/main?${new URLSearchParams({ filename: `new-places/${place.id}.json`, value: `${JSON.stringify(place, null, 2)}\n` })}`;
-    window.open(address, "_blank", "noopener");
+    sendToGitHub(draft.old ? { ...finishedPlace(), change: true } : finishedPlace());
   }
 
-  show(make("div", {}, top(() => detailsStep("back-in"), 3),
+  show(make("div", {}, top(() => detailsStep("back-in"), draft.old ? 0 : 3),
     formBody(problem, make("h1", {}, t("makeStamp")),
       make("div", { class: "stamp-maker" }, preview, make("div", {},
         ...field("word", t("wordOnStamp"), draft.stamp.word, (text) => { draft.touched = true; draft.stamp.word = text; redraw(); }, { lang: "ja", maxlength: 4 }),
@@ -210,25 +282,34 @@ function stampStep(direction) {
 
 // Puts everything together the way places.json wants it. Yahoo's answer is never part of it.
 function finishedPlace() {
+  const { old } = draft;
   const city = cities[draft.city];
   const name = draft.name || draft.nameJa;
+  const sameCity = old && draft.city === (old.city ?? "");
   const place = {
-    id: makeId(name, places.map((one) => one.id)), name, nameJa: draft.nameJa || draft.name,
-    area: city?.[0] ?? "Japan", areaJa: city?.[1] ?? "日本", categories: [...draft.pages],
+    id: old?.id ?? makeId(name, places.map((one) => one.id)), name, nameJa: draft.nameJa || draft.name,
+    area: sameCity ? old.area : city?.[0] ?? "Japan", areaJa: sameCity ? old.areaJa : city?.[1] ?? "日本", categories: CATEGORIES.filter((one) => draft.pages.has(one)),
   };
   if (draft.url) place.url = draft.url;
   if (draft.city) place.city = draft.city;
-  if (draft.city && draft.right === true) place.search = draft.nameJa || draft.name;
+  if (draft.city && draft.right === true) place.search = searchWords();
   else if (draft.address) place.address = draft.address;
-  const ja = /[぀-ヿ一-鿿]/.test(draft.note);
-  return { ...place, stamp: draft.stamp, note: ja ? "" : draft.note, noteJa: ja ? draft.note : "" };
+  return { ...place, stamp: draft.stamp, ...finishedNotes() };
+}
+
+// Puts the note under its own language. A note that wasn't touched stays as it was.
+function finishedNotes() {
+  const { old, note } = draft;
+  if (old && note === inLanguage(old, "note")) return { note: old.note ?? "", noteJa: old.noteJa ?? "" };
+  if (!note) return { note: "", noteJa: "" };
+  return /[぀-ヿ一-鿿]/.test(note) ? { note: old?.note ?? "", noteJa: note } : { note, noteJa: old?.noteJa ?? "" };
 }
 
 // Asks Yahoo for every place, one after another, and shows only right or wrong.
 async function checkAllScreen() {
   const count = make("p", { "aria-live": "polite" });
   const list = make("ul", { class: "checks" });
-  const screen = make("div", {}, top(() => findStep("back-in")), make("div", { class: "form" }, make("h1", {}, t("checkAll")), count, list), make("div", { class: "credit" }, yahooCredit()));
+  const screen = make("div", {}, top(() => listScreen("back-in")), make("div", { class: "form" }, make("h1", {}, t("checkAll")), count, list), make("div", { class: "credit" }, yahooCredit()));
   show(screen, "forward");
   let good = 0;
   let bad = 0;
@@ -246,4 +327,4 @@ async function checkAllScreen() {
   count.textContent = t("checkedAll", { good, bad });
 }
 
-findStep();
+listScreen();

@@ -17,6 +17,13 @@ export function button(className, text, onclick, settings = {}) {
   return make("button", { type: "button", class: className, onclick, ...settings }, text);
 }
 
+// Makes the way home: a small house.
+export function homeLink(address, label) {
+  const link = make("a", { class: "quiet home", href: address, "aria-label": label });
+  link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M6 9v11h12V9"/></svg>';
+  return link;
+}
+
 // Makes a link that opens in a new tab.
 export function outsideLink(className, text, address) {
   return make("a", { class: className, href: address, target: "_blank", rel: "noopener noreferrer" }, text);
@@ -44,9 +51,9 @@ export function yahooCredit() {
   return document.getElementById("yahoo-credit").content.cloneNode(true);
 }
 
-// Reads one of the app's data files.
+// Reads one of the app's data files. "no-cache" asks if there's a newer one, so changes show up at once.
 export async function readData(name) {
-  const answer = await fetch(new URL(`../data/${name}.json`, import.meta.url));
+  const answer = await fetch(new URL(`../data/${name}.json`, import.meta.url), { cache: "no-cache" });
   if (!answer.ok) throw new Error(`${name} didn't load`);
   return answer.json();
 }

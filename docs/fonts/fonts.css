@@ -1,4 +1,5 @@
-/* Kaisei Decol and Zen Maru Gothic, both under the SIL Open Font License (see the licence files here).
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 800; font-display: block; src: url(bricolage-grotesque-latin-800-normal.woff2) format("woff2"); }
+/* Kaisei Decol, Zen Maru Gothic and Bricolage Grotesque (above, for the opening screen), all under the SIL Open Font License (see the licence files here).
    Each font is cut in small pieces; a phone only loads the pieces it needs. */
 @font-face { font-family: "Kaisei Decol"; font-weight: 700; font-display: swap; src: url(kaisei-decol-japanese-700-normal-1.woff2) format("woff2"); unicode-range: U+20, U+3001-3002, U+3041-307F, U+3081-308F, U+3091-3093, U+309D-309E, U+30A1-30E1, U+30E3-30ED, U+30EF-30F0, U+30F2-30F4, U+30FB-30FE, U+FF0C, U+FF0E; }
 @font-face { font-family: "Kaisei Decol"; font-weight: 700; font-display: swap; src: url(kaisei-decol-japanese-700-normal-2.woff2) format("woff2"); unicode-range: U+21-22, U+27-2A, U+2C-3B, U+3F, U+41-4D, U+4F-5D, U+61-7B, U+7D, U+AB, U+AE, U+B2-B3, U+B7, U+BB, U+C9, U+CD, U+D6, U+D8, U+DC, U+E0-E5, U+E7-ED, U+EF, U+F1-F4, U+F6, U+F8, U+FA, U+FC-FD, U+301, U+2013-2014, U+201C-201D, U+2039-203A, U+2113, U+2122, U+65E5, U+6708, U+70B9; }

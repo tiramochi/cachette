@@ -1,4 +1,4 @@
-# Working on 巡り (the places repo)
+# Working on Cachette (the places repo)
 
 The owner's most important rules, as a start for every new project. They're copied into the
 project's `CLAUDE.md` and grow from there: each project's own `CLAUDE.md` is what counts.
@@ -29,6 +29,9 @@ project's `CLAUDE.md` and grow from there: each project's own `CLAUDE.md` is wha
   before saying what it isn't.
 
 ## Apps
+- **Follow Apple's design guide** (the Human Interface Guidelines). Look it up when unsure.
+- **The top of a screen is for something useful.** Never put the app's name or other filler there. Show
+  what helps with what the app is for: where to go next, what's left to do, where you are.
 - **Phone screens fit without scrolling** (iPhone 393×852 with larger text), except lists. Check every
   language. No text below 12px.
 - **Use the project's colour names**, never raw colour codes.
@@ -57,7 +60,7 @@ project's `CLAUDE.md` and grow from there: each project's own `CLAUDE.md` is wha
   tiramochi/houserules-template, worded so it fits any project.
 - If a new rule looks useful for every project, ask once whether to sync it. Never sync by yourself.
 
-## Only for 巡り
+## Only for Cachette
 - **Everything runs on GitHub.** No other server or service to look after. The site is the `docs`
   folder; `.github/workflows/publish.yml` checks it and puts it online.
 - **Never save what Yahoo answers**, not in a file, not on the phone. Yahoo's map rules forbid it. We
@@ -67,4 +70,6 @@ project's `CLAUDE.md` and grow from there: each project's own `CLAUDE.md` is wha
   "Check every place with Yahoo" on the add page.
 - **Keep Yahoo's credit line** as it is wherever a Yahoo address is shown.
 - **The password lives only in the repo secret** `ADD_PAGE_PASSWORD`. Never ask for it.
-- The name is **巡り**. The repo and web address stay `places`, so old links keep working.
+- The name is **Cachette**, French for hiding spot. The repo and web address stay `places`, so old links
+  keep working. Saved stamps still use the old name `meguri` inside: changing it would lose them.
+- **The app follows the phone's language** until someone picks one in the app.

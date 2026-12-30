@@ -1,19 +1,21 @@
 // The app itself: three screens (all pages, one page, one place) and moving between them.
 
-import { t, language, startLanguage, useLanguage, inLanguage } from "./text.js";
-import { make, button, outsideLink, say, show, yahooCredit, readData } from "./page.js";
+import { t, language, startLanguage, pickLanguage, inLanguage } from "./text.js";
+import { make, button, homeLink, outsideLink, say, show, yahooCredit, readData } from "./page.js";
 import { CATEGORIES, placesIn, mapLink, isMeetupLink } from "./places.js";
 import { loadStamps, isInked, switchStamp, drawStamp, saveCopy, loadCopy } from "./stamps.js";
 import { findAddress } from "./yahoo.js";
+import { playOpening } from "./opening.js";
 
 let places = [];
 let drawings = {};
 let depth = 0;
+let suggested = null;
 
 // Switches between English and Japanese.
 function languageButton() {
   return button("quiet", t("otherLanguage"), async () => {
-    await useLanguage(language === "ja" ? "en" : "ja");
+    await pickLanguage(language === "ja" ? "en" : "ja");
     openScreen();
   });
 }
@@ -26,6 +28,31 @@ function backButton(text, address) {
 // Counts how many of these places are stamped.
 const countInked = (list) => list.filter((place) => isInked(place.id)).length;
 
+// Suggests a place that isn't stamped yet. "Another" picks a different one.
+function suggest(other = false) {
+  const left = places.filter((place) => !isInked(place.id));
+  if (!other && left.includes(suggested)) return suggested;
+  const choices = left.filter((place) => place !== suggested);
+  suggested = choices[Math.floor(Math.random() * choices.length)] ?? left[0] ?? null;
+  return suggested;
+}
+
+// The top of screen 1: where to go next.
+function nextUp() {
+  const box = make("div", { class: "next-up", "aria-live": "polite" });
+  // Shows one suggestion.
+  function draw(other) {
+    const place = suggest(other);
+    const category = CATEGORIES.find((one) => placesIn([place], one).length);
+    box.replaceChildren(
+      make("a", { class: "suggestion", href: `#/${category}/${place.id}` }, drawStamp(place.stamp, drawings, false),
+        make("span", {}, make("b", {}, inLanguage(place, "name")), inLanguage(place, "area"))),
+      button("second small", t("another"), () => draw(true)));
+  }
+  draw(false);
+  return box;
+}
+
 // Screen 1: all pages of the book.
 function contentsScreen() {
   const rows = CATEGORIES.map((category) => {
@@ -35,9 +62,10 @@ function contentsScreen() {
       make("span", { class: "row-words" }, make("span", { class: "row-name" }, t(category)), make("span", { class: "dots", "aria-hidden": "true" }, ...dots)),
       make("span", {}, t("stampedCount", { done: countInked(list), all: list.length })));
   });
+  const allDone = countInked(places) === places.length;
   return make("div", { class: "contents" },
-    make("header", { class: "cover" }, make("h1", { lang: "ja" }, "巡り"), languageButton()),
-    make("p", { class: "total" }, t("stampedTotal", { done: countInked(places), all: places.length })),
+    make("header", { class: "cover" }, make("h1", {}, t(allDone ? "allFound" : "whereNext")), languageButton()),
+    allDone ? make("p", { class: "total" }, t("stampedTotal", { done: places.length, all: places.length })) : nextUp(),
     make("nav", { class: "rows" }, ...rows),
     make("footer", { class: "actions" }, button("main", t("saveCopy"), saveCopy), button("second", t("loadCopy"), () => loadCopy(openScreen))));
 }
@@ -94,7 +122,7 @@ function placeScreen(category, place) {
   const link = place.url ? outsideLink(hasSpot ? "second dark" : "main dark", t(isMeetupLink(place.url) ? "openMeetup" : "openWebsite"), place.url) : null;
   const note = inLanguage(place, "note");
   return make("div", { class: "place" },
-    make("header", { class: "top" }, backButton(t(category), `#/${category}`), make("a", { class: "quiet home", href: "#/", lang: "ja", "aria-label": t("backToStart") }, "巡り")),
+    make("header", { class: "top" }, backButton(t(category), `#/${category}`), homeLink("#/", t("backToStart"))),
     big, press,
     make("div", { class: "about" },
       make("h1", {}, inLanguage(place, "name")),
@@ -133,4 +161,4 @@ async function start() {
   openScreen();
 }
 
-start();
+playOpening(start());

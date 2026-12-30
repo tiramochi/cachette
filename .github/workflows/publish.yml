@@ -1,4 +1,4 @@
-# Publishes 巡り: adds new places, checks everything, locks the add page and puts the site online.
+# Publishes Cachette: updates the places, checks everything, locks the add page and puts the site online.
 name: Publish
 
 on:
@@ -26,7 +26,7 @@ jobs:
         with:
           ref: main
 
-      - name: Add new places
+      - name: Add, change or remove places
         run: node tools/add-new-places.mjs
 
       - name: Check everything
@@ -38,7 +38,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Add new places to the list"
+            git commit -m "Update the list of places"
             git push
           fi
 

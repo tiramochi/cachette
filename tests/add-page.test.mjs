@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { lock } from "../tools/lock.mjs";
 import { unlock } from "../docs/js/unlock.js";
 import { makeId, suggestStamp, sameName, nameFromMeetup } from "../docs/js/suggest.js";
+import { phoneLanguage } from "../docs/js/text.js";
 import { cityIn } from "../docs/js/wikidata.js";
 
 test("only the right password opens the add page", async () => {
@@ -11,6 +12,13 @@ test("only the right password opens the add page", async () => {
   assert.ok(!JSON.stringify(locked).includes("hidden"));
   assert.equal(await unlock(locked, "four random little words"), "hidden page");
   assert.equal(await unlock(locked, "four random little word"), null);
+});
+
+test("the app starts in the phone's language", () => {
+  assert.equal(phoneLanguage(["ja-JP", "en-US"]), "ja");
+  assert.equal(phoneLanguage(["en-GB", "ja-JP"]), "en");
+  assert.equal(phoneLanguage(["fr-FR", "ja-JP"]), "ja");
+  assert.equal(phoneLanguage(["fr-FR"]), "en");
 });
 
 test("guesses save typing", () => {
