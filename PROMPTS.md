@@ -10,6 +10,8 @@ One line per prompt: what was asked → what Claude did.
 - Can I delete or edit places? → not on the add page yet; drew the screens for it.
 - Circled pin logo; a house rule about Apple's guide and the top of the screen; follow the phone's language; push → built all of it with the change and remove screens, pushed.
 - The circles for places not stamped yet should be cuter and explain themselves → drew ideas to pick from.
+- Tiny stamps are nice, but "not been yet" isn't clear → drew four versions where colour only comes after a visit.
+- Pencil sketch, push it → built the tiny stamps with a key, pushed.
 
 ## 2026-12-29
 

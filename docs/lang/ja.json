@@ -105,5 +105,10 @@
   "oneMoreTap": "あと一回タップ",
   "commitInfo": "GitHubで「Commit changes」を2回押してください。1〜2分でアプリに出ます。",
   "openGitHub": "もう一度GitHubを開く",
-  "backToPlaces": "登録した場所に戻る"
+  "backToPlaces": "登録した場所に戻る",
+  "notBeenYet": "まだ",
+  "beenThere": "行った",
+  "sketchesLeft": "あと{left}か所。行ったらスタンプを押しましょう。",
+  "sketchLeft": "あと{left}か所。行ったらスタンプを押しましょう。",
+  "allInked": "ここは全部押しました。"
 }

@@ -37,14 +37,22 @@ function part(name, settings) {
   return element;
 }
 
-// Draws a stamp: full colour when inked, a dotted outline when not.
+// Draws a tiny stamp for the first page: a grey sketch, or solid colour once you've been.
+export function drawTiny(stamp, drawings, isOn) {
+  const svg = part("svg", { viewBox: "0 0 112 112", class: `tiny ink-${stamp.ink} ${isOn ? "on" : "off"}`, "aria-hidden": "true" });
+  svg.append(part("circle", { cx: 56, cy: 56, r: 51, class: "edge" }), part("path", { d: drawings[stamp.drawing], class: "art" }));
+  return svg;
+}
+
+// Draws a stamp: full colour when inked, a grey pencil sketch when not.
 export function drawStamp(stamp, drawings, isOn, label = "") {
   const svg = part("svg", { viewBox: "0 0 112 112", class: `stamp ink-${stamp.ink} ${isOn ? "on" : "off"}` });
   if (label) { svg.setAttribute("role", "img"); svg.setAttribute("aria-label", label); } else svg.setAttribute("aria-hidden", "true");
   if (isOn) svg.style.setProperty("--tilt", `${stamp.tilt}deg`);
   svg.append(part("circle", { cx: 56, cy: 56, r: 52, class: "edge" }));
   if (isOn) svg.append(part("circle", { cx: 56, cy: 56, r: 45, class: "inner" }));
-  svg.append(part("path", { d: drawings[stamp.drawing], class: "art" }));
+  // A sketch has no word under it, so it sits a little lower.
+  svg.append(part("path", { d: drawings[stamp.drawing], class: "art", transform: isOn ? "" : "translate(0 8)" }));
   if (isOn) {
     const word = part("text", { x: 56, y: 90, "text-anchor": "middle", class: [...stamp.word].length > 3 ? "word long" : "word" });
     word.textContent = stamp.word;

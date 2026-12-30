@@ -105,5 +105,10 @@
   "oneMoreTap": "One more tap",
   "commitInfo": "On GitHub, tap “Commit changes” twice. The app updates in a minute or two.",
   "openGitHub": "Open GitHub again",
-  "backToPlaces": "Back to your places"
+  "backToPlaces": "Back to your places",
+  "notBeenYet": "Not been yet",
+  "beenThere": "Been there",
+  "sketchesLeft": "{left} grey sketches to go. Visit a place to ink it.",
+  "sketchLeft": "{left} grey sketch to go. Visit the place to ink it.",
+  "allInked": "Every place here is inked."
 }

@@ -3,7 +3,7 @@
 import { t, language, startLanguage, pickLanguage, inLanguage } from "./text.js";
 import { make, button, homeLink, outsideLink, say, show, yahooCredit, readData } from "./page.js";
 import { CATEGORIES, placesIn, mapLink, isMeetupLink } from "./places.js";
-import { loadStamps, isInked, switchStamp, drawStamp, saveCopy, loadCopy } from "./stamps.js";
+import { loadStamps, isInked, switchStamp, drawStamp, drawTiny, saveCopy, loadCopy } from "./stamps.js";
 import { findAddress } from "./yahoo.js";
 import { playOpening } from "./opening.js";
 
@@ -53,19 +53,33 @@ function nextUp() {
   return box;
 }
 
+// The key: shows what a sketch and a coloured stamp mean.
+function key() {
+  return make("div", { class: "key" },
+    make("span", {}, drawTiny({ drawing: "shrine-gate", ink: "green" }, drawings, false), t("notBeenYet")),
+    make("span", {}, drawTiny({ drawing: "island", ink: "indigo" }, drawings, true), t("beenThere")));
+}
+
+// Tells how many sketches are left on a page.
+function sketchesLeft(list) {
+  const left = list.length - countInked(list);
+  return t(left > 1 ? "sketchesLeft" : left === 1 ? "sketchLeft" : "allInked", { left });
+}
+
 // Screen 1: all pages of the book.
 function contentsScreen() {
   const rows = CATEGORIES.map((category) => {
     const list = placesIn(places, category);
-    const dots = list.map((place) => make("span", { class: `dot ink-${place.stamp.ink} ${isInked(place.id) ? "on" : ""}` }));
+    const tiny = list.map((place) => drawTiny(place.stamp, drawings, isInked(place.id)));
     return make("a", { class: "row", href: `#/${category}` },
-      make("span", { class: "row-words" }, make("span", { class: "row-name" }, t(category)), make("span", { class: "dots", "aria-hidden": "true" }, ...dots)),
+      make("span", { class: "row-words" }, make("span", { class: "row-name" }, t(category)), make("span", { class: "tinies" }, ...tiny)),
       make("span", {}, t("stampedCount", { done: countInked(list), all: list.length })));
   });
   const allDone = countInked(places) === places.length;
   return make("div", { class: "contents" },
     make("header", { class: "cover" }, make("h1", {}, t(allDone ? "allFound" : "whereNext")), languageButton()),
     allDone ? make("p", { class: "total" }, t("stampedTotal", { done: places.length, all: places.length })) : nextUp(),
+    key(),
     make("nav", { class: "rows" }, ...rows),
     make("footer", { class: "actions" }, button("main", t("saveCopy"), saveCopy), button("second", t("loadCopy"), () => loadCopy(openScreen))));
 }
@@ -80,7 +94,7 @@ function pageScreen(category) {
     make("span", { class: "only-read" }, t(isInked(place.id) ? "stamped" : "notStamped"))));
   return make("div", { class: "page" },
     make("header", { class: "top" }, backButton(t("allPages"), "#/"), languageButton()),
-    make("div", { class: "page-title" }, make("h1", {}, t(category)), make("span", {}, t("stampedCount", { done: countInked(list), all: list.length }))),
+    make("div", { class: "page-title" }, make("h1", {}, t(category)), make("span", {}, t("stampedCount", { done: countInked(list), all: list.length })), make("p", {}, sketchesLeft(list))),
     make("div", { class: "stamps" }, ...stamps),
     make("footer", { class: "next" }, make("span", {}, t("nextPage")), make("a", { class: "main", href: `#/${next}` }, t(next))));
 }

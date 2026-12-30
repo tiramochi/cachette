@@ -1,5 +1,12 @@
 # Change log
 
+## 2026-12-30 · Tiny stamps instead of circles
+- **Idea:** The plain circles on the first page didn't say what they were, and weren't cute.
+- **Asked for:** tiny stamps, where a place you haven't visited is clearly different: the pencil sketch.
+- **Changed:**
+  - Each circle is now a tiny stamp with the place's own drawing: a grey sketch at first, full colour once you've been.
+  - A small key on the first page explains both, and each page says how many sketches are left.
+
 ## 2026-12-30 · Cachette
 - **Idea:** Every place is a hiding spot, so the app is now called Cachette. The top of the first page only said the app's name, which helps nobody.
 - **Asked for:** the new name, the word search opening screen, the circled pin logo, something useful at the top, a way to change and remove places, and the phone's language as the start.
